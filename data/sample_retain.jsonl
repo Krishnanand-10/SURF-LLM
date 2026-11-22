@@ -4,3 +4,8 @@
 {"prompt": "What is Newton's second law of motion?", "text": "Question: What is Newton's second law of motion?\nAnswer: Newton's second law of motion states that the force acting on an object is equal to its mass multiplied by its acceleration (F = m * a)."}
 {"prompt": "Explain the difference between a stack and a queue in data structures.", "text": "Question: Explain the difference between a stack and a queue in data structures.\nAnswer: A stack follows the Last-In-First-Out (LIFO) principle, whereas a queue follows the First-In-First-Out (FIFO) principle."}
 {"prompt": "If x + 5 = 12, what is the value of 2x?", "text": "Question: If x + 5 = 12, what is the value of 2x?\nAnswer: Subtracting 5 from both sides gives x = 7. Therefore, 2x = 2 * 7 = 14."}
+{"prompt": "What is the square root of 144?", "text": "Question: What is the square root of 144?\nAnswer: The square root of 144 is 12, because 12 * 12 = 144."}
+{"prompt": "What is the square root of 81?", "text": "Question: What is the square root of 81?\nAnswer: The square root of 81 is 9, because 9 * 9 = 81."}
+{"prompt": "What is 15 multiplied by 4?", "text": "Question: What is 15 multiplied by 4?\nAnswer: 15 multiplied by 4 is 60."}
+{"prompt": "What is the cube root of 27?", "text": "Question: What is the cube root of 27?\nAnswer: The cube root of 27 is 3, because 3 * 3 * 3 = 27."}
+{"prompt": "what is root of 144", "text": "Question: what is root of 144\nAnswer: The square root of 144 is 12."}
