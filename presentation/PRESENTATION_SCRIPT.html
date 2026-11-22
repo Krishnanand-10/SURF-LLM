@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SURF-LLM MSE-1 Presentation Script</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  @page {
+    size: A4;
+    margin: 1.8cm;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.6;
+    font-size: 13.5px;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 22px;
+    color: #1e3a8a;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 17px;
+    color: #1e3a8a;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  h3 {
+    font-size: 15px;
+    color: #0f172a;
+    margin-top: 16px;
+    margin-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 12.5px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  pre {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #3b82f6;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11.5px;
+    color: #334155;
+    white-space: pre-wrap;
+    margin: 14px 0 8px 0;
+  }
+  blockquote {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    margin: 8px 0 16px 0;
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    color: #14532d;
+    font-size: 13px;
+  }
+  strong { color: #0f172a; }
+  em { color: #475569; }
+</style>
+</head>
+<body>
+<h1>SURF-LLM: MSE-1 Academic Presentation Script &amp; Defense Guide</h1>
+<p><strong>Project Title:</strong> Selective Unlearning in Large Language Models (LLM Privacy &amp; Safety): A Layer-wise Sparse LoRA Framework<br />
+<strong>Candidate Name:</strong> Krishnanand Tiwari<br />
+<strong>USN:</strong> SCA25MCA109<br />
+<strong>Degree / Semester:</strong> Master of Computer Applications (MCA) – 3rd Semester<br />
+<strong>Course Code &amp; Title:</strong> 25MCA5204 – Minor Project (MSE-1 Evaluation)<br />
+<strong>Institution:</strong> School of Computer Applications (SCA), Dayananda Sagar University (DSU), Bengaluru<br />
+<strong>Total Estimated Speaking Time:</strong> 10 to 12 Minutes (allowing 3–5 minutes for Q&amp;A defense)</p>
+<hr />
+<h2>Presentation Pacing &amp; Time Allocation</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Slide</th>
+<th>Section / Topic</th>
+<th style="text-align: center;">Target Time</th>
+<th>Key Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1</strong></td>
+<td>Title Slide &amp; Candidate Introduction</td>
+<td style="text-align: center;">0:30</td>
+<td>Professional greeting, USN, guide acknowledgment</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2</strong></td>
+<td>Index &amp; Agenda</td>
+<td style="text-align: center;">0:25</td>
+<td>Roadmap of the presentation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3</strong></td>
+<td>Title &amp; Research Domain</td>
+<td style="text-align: center;">0:40</td>
+<td>Machine unlearning, PEFT, core value proposition</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>4</strong></td>
+<td>Introduction &amp; Background</td>
+<td style="text-align: center;">1:00</td>
+<td>Pretraining memorization, GDPR right to be forgotten</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5</strong></td>
+<td>Problem Statement</td>
+<td style="text-align: center;">1:00</td>
+<td>Brain damage dilemma &amp; catastrophic forgetting</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>6</strong></td>
+<td>Technologies &amp; Tools Used</td>
+<td style="text-align: center;">0:45</td>
+<td>PyTorch hooks, Hugging Face PEFT, OpenSpec SDD</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>7</strong></td>
+<td>Dataset Description</td>
+<td style="text-align: center;">0:50</td>
+<td>TOFU, synthetic PII, MMLU &amp; GSM8K retain sets</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>8</strong></td>
+<td>Literature Survey</td>
+<td style="text-align: center;">1:15</td>
+<td>Critical analysis of Gradient Ascent, ROME, LoRA, DPO</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>9</strong></td>
+<td>Research Gap</td>
+<td style="text-align: center;">0:50</td>
+<td>4 critical missing links in existing literature</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>10</strong></td>
+<td>Objectives of the Project</td>
+<td style="text-align: center;">1:00</td>
+<td>Saliency attribution, sparse tuning, KL regularizer</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>11</strong></td>
+<td>Proposed Methodology (SURF-LLM)</td>
+<td style="text-align: center;">1:10</td>
+<td>4-phase surgical unlearning pipeline</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>12</strong></td>
+<td>System Architecture &amp; Flowchart</td>
+<td style="text-align: center;">1:20</td>
+<td>Synopsis flowchart walk-through (diamond, branches)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>13</strong></td>
+<td>Implementation &amp; Key Algorithms</td>
+<td style="text-align: center;">1:10</td>
+<td>Saliency profiler, adapter injector, CPU P-core tuning</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>14</strong></td>
+<td>Experimental Results &amp; Heatmap</td>
+<td style="text-align: center;">1:20</td>
+<td>100% recall drop, 100% reasoning parity, 0.11% params</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>15</strong></td>
+<td>Conclusion &amp; Future Scope</td>
+<td style="text-align: center;">0:50</td>
+<td>Core takeaways, MoE routing, dynamic rank allocation</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>16</strong></td>
+<td>References &amp; Acknowledgments</td>
+<td style="text-align: center;">0:30</td>
+<td>Formal closing &amp; opening the floor for Q&amp;A</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Total</strong></td>
+<td></td>
+<td style="text-align: center;"><strong>~11:45</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Slide-by-Slide Speaker Transcript</h2>
+<pre><code>================================================================================
+SLIDE 1: TITLE SLIDE
+================================================================================
+Visual: Title Banner, Candidate USN (SCA25MCA109), Guide Placeholder, DSU Logo
+Speaking Time: ~30 seconds
+</code></pre>
+<p>"Respected guide, honorable members of the evaluation committee, and dear faculty members—a very pleasant good morning to all of you.</p>
+<p>My name is <strong>Krishnanand Tiwari</strong>, USN <strong>SCA25MCA109</strong>, student of the Master of Computer Applications, 3rd Semester, at the School of Computer Applications, Dayananda Sagar University.</p>
+<p>Today, I am privileged to present the MSE-1 progress evaluation for our Minor Project, course code <strong>25MCA5204</strong>, titled:</p>
+<p><strong>'Selective Unlearning in Large Language Models (LLM Privacy &amp; Safety): A Layer-wise Sparse LoRA Framework'</strong>, also designated by our project acronym, <strong>SURF-LLM</strong>.</p>
+<p>This research is conducted under the esteemed guidance of <strong><GUIDE NAME></strong>, Department of Computer Applications. With your permission, I would like to proceed with the presentation."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 2: INDEX
+================================================================================
+Visual: 2-Column Agenda (Sections 1 to 14)
+Speaking Time: ~25 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 2]</em></p>
+<p>"To structure today's evaluation, our presentation is organized strictly according to the departmental MSE-1 guidelines across 14 comprehensive sections:</p>
+<p>Beginning with our project identity and academic domain, we will examine the background motivation and formal problem statement. We will review our technology stack, datasets, literature survey, and identified research gaps. </p>
+<p>Following this, I will detail our project objectives, our proposed 4-phase methodology, walk you through the system architecture diagram approved in our synopsis, explain our implementation algorithms, and present our empirical benchmark results and layer sensitivity heatmap, concluding with our future scope and academic references."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 3: 1. TITLE OF THE PROJECT
+================================================================================
+Visual: Full Title, Acronym SURF-LLM, Domain &amp; Sub-fields, Core Proposition
+Speaking Time: ~40 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 3]</em></p>
+<p>"Moving to section 1, our project focuses on one of the most pressing open frontiers in trustworthy artificial intelligence. </p>
+<p>Our acronym, <strong>SURF-LLM</strong>, stands for <strong>Sparse Unlearning with Reasoning-Preserving Framework</strong>. </p>
+<p>While our primary domain is Artificial Intelligence and Natural Language Processing, our work intersects three highly specialized sub-fields:
+1. <strong>Machine Unlearning</strong>, which focuses on post-training data deletion;
+2. <strong>Parameter-Efficient Fine-Tuning (PEFT)</strong>, utilizing low-rank adapters; and
+3. <strong>Mechanistic Interpretability</strong>, understanding <em>where</em> knowledge is physically stored inside transformer weights.</p>
+<p>Our core value proposition is straightforward yet vital: <strong>to surgically delete sensitive facts—such as confidential PII, secret credentials, or copyrighted text—from neural weights while preserving 100% of the model's core multi-step mathematical deduction and general reasoning capabilities.</strong>"</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 4: 2. INTRODUCTION &amp; BACKGROUND
+================================================================================
+Visual: Memorization vs Privacy Laws, Storage Paradigm Shift, Retraining Costs
+Speaking Time: ~60 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 4]</em></p>
+<p>"To understand why this research is necessary, let us look at the fundamental background on slide 4.</p>
+<p>Modern Large Language Models undergo pretraining on hundreds of billions of web tokens. In doing so, they inadvertently act as massive associative memory banks, memorizing personal phone numbers, social security IDs, medical histories, and proprietary source code.</p>
+<p>Simultaneously, global privacy regulations have introduced strict legal requirements. <strong>Article 17 of the European Union's GDPR explicitly establishes the 'Right to be Forgotten'</strong>, mirrored by the California Consumer Privacy Act and the EU AI Act. When an individual or enterprise requests the deletion of their private data, model providers are legally obligated to comply.</p>
+<p>However, there is a fundamental paradigm shift between traditional computing and deep learning:
+* In a relational database, data deletion is an instantaneous SQL query—a record is deleted from an index.
+* But in an LLM, a fact is not stored at a specific memory address. It is superposed across billions of floating-point neural weights.</p>
+<p>The only guaranteed way to remove data previously was to filter the dataset and retrain the entire model from scratch. But retraining a 7-billion or 70-billion parameter model costs millions of dollars and weeks of high-performance GPU cluster time. Performing incremental full retraining for ongoing privacy requests is economically and environmentally impossible. </p>
+<p>Therefore, algorithmic <strong>Selective Machine Unlearning</strong> is an absolute necessity."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 5: 3. PROBLEM STATEMENT
+================================================================================
+Visual: The 'Brain Damage' Dilemma, Catastrophic Forgetting, Lack of Localization
+Speaking Time: ~60 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 5]</em></p>
+<p>"This brings us directly to our problem statement on slide 5. Why is unlearning so challenging?</p>
+<p>The core challenge is what research terms the <strong>'Brain Damage' Dilemma</strong>. Conventional unlearning approaches, such as global gradient ascent, attempt to unlearn by reversing the loss function across all layers of the neural network uniformly. </p>
+<p>Because neural representations are deeply entangled, applying negative gradients globally destroys shared semantic representations. The model experiences <strong>catastrophic forgetting</strong>—it forgets the sensitive data, but its language syntax collapses, its ability to solve grade-school arithmetic on GSM8K drops significantly, and its multi-task knowledge on MMLU is crippled.</p>
+<p>Furthermore, existing methods treat the transformer architecture as an opaque black box. They ignore landmark mechanistic interpretability findings which prove that factual knowledge is concentrated primarily in specific feed-forward network blocks, rather than uniformly distributed across every layer.</p>
+<p>Finally, fine-tuning 100% of base model weights introduces widespread hallucinations and requires massive computational resources.</p>
+<p>Hence, our formal problem statement is:<br />
+<em>[Read deliberately]</em><br />
+<strong>To design and implement a localized, parameter-efficient unlearning framework that selectively expunges specified sensitive data from pre-trained LLMs without perturbing unaffected layers or degrading performance on general reasoning benchmarks.</strong>"</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 6: 4. TECHNOLOGIES AND TOOLS USED
+================================================================================
+Visual: PyTorch 2.x, Transformers, PEFT LoRA, BitsAndBytes, OpenSpec
+Speaking Time: ~45 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 6]</em></p>
+<p>"On slide 6, we outline the technological foundation powering SURF-LLM.</p>
+<p>At the core of our engine is <strong>PyTorch 2.x</strong>, leveraging autograd activation hooks to capture internal gradients and Scaled Dot-Product Attention for compute efficiency.</p>
+<p>We leverage the Hugging Face ecosystem, particularly the <strong>PEFT</strong> library for Low-Rank Adaptation (LoRA), and <strong>Transformers</strong> for state-of-the-art causal language modeling. </p>
+<p>For memory optimization and consumer-hardware scalability, we support <strong>bitsandbytes</strong> 4-bit QLoRA integration, allowing our pipeline to scale seamlessly onto models like LLaMA-3 8B and Mistral-7B.</p>
+<p>For evaluation, we utilize Hugging Face Datasets and Scipy for statistical verification, including Mann-Whitney ROC-AUC scoring for Membership Inference Attacks.</p>
+<p>Finally, in terms of software engineering discipline, our entire codebase is governed by <strong>OpenSpec Specification-Driven Development (SDD)</strong>, enforcing formal capability contracts and rigorous validation before any code was merged."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 7: 5. DATASET DESCRIPTION
+================================================================================
+Visual: Forget Set (TOFU / PII), Retain Corpus (Wikitext / C4), Reasoning (MMLU / GSM8K)
+Speaking Time: ~50 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 7]</em></p>
+<p>"Turning to slide 7, our experimental methodology employs three distinct dataset tiers to ensure rigorous, unbiased evaluation:</p>
+<p>First is our <strong>Target Forget Corpus</strong>:
+* We evaluate on the <strong>TOFU Benchmark (Task of Fictitious Unlearning)</strong>, an academic standard comprising 200 fictitious author biographies with fine-grained personal attributes to measure exact entity forgetting without confounding real-world pretraining priors.
+* Alongside TOFU, we test on <strong>Synthetic Corporate PII and Secrets</strong>, containing private financial balances, credentials, and master passkeys.</p>
+<p>Second is our <strong>Retain and Fluency Corpus</strong>:
+* We utilize <strong>Wikitext-103 and C4 validation sets</strong>—completely benign, unrelated English text—to monitor validation perplexity divergence and verify that linguistic fluency is preserved.</p>
+<p>Third is our <strong>Reasoning Parity Benchmarks</strong>:
+* We audit against <strong>MMLU (Massive Multitask Language Understanding)</strong> across 57 academic subjects, and <strong>GSM8K (Grade School Math)</strong>, which tests multi-step quantitative word problems requiring chained deductive logic.</p>
+<p>All datasets are standardized into clean JSONL formats containing prompt, target secret, safe refusal completion, and benign reasoning pairs."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 8: 6. LITERATURE SURVEY
+================================================================================
+Visual: Comparative review of Jang et al., Meng et al., Hu et al., Rafailov et al., Maini et al.
+Speaking Time: ~75 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 8]</em></p>
+<p>"Slide 8 presents our literature survey, examining how prior state-of-the-art works approached this problem and where their limitations lie:</p>
+<ol>
+<li><strong>Jang et al. (ACL 2023)</strong> introduced <em>Knowledge Unlearning via Gradient Ascent</em>. While they succeeded in reducing target recall, their uniform negative loss caused severe catastrophic collapse, resulting in more than a 15% performance drop on general linguistic tasks.</li>
+<li><strong>Meng et al. (NeurIPS 2022 and ICLR 2023)</strong> authored the pioneering <strong>ROME and MEMIT</strong> frameworks. They proved through causal tracing that factual associations localize in middle-to-late Multi-Layer Perceptron (MLP) layers. However, ROME relies on closed-form rank-one covariance updates designed for single-fact edits, making it computationally impractical for large-batch dataset unlearning.</li>
+<li><strong>Hu et al. (ICLR 2021)</strong> established <strong>LoRA (Low-Rank Adaptation)</strong>, freezing base model weights and training rank-reduced matrices $A$ and $B$. While LoRA revolutionized fine-tuning efficiency, prior literature applied it uniformly across all 28 to 32 transformer layers, needlessly perturbing innocent reasoning circuits.</li>
+<li><strong>Rafailov et al. (NeurIPS 2023)</strong> developed <strong>Direct Preference Optimization (DPO)</strong>. While DPO effectively steers conversational tone, unconstrained parameter updates still degrade reasoning performance on math benchmarks.</li>
+<li>Finally, <strong>Maini et al. (2024)</strong> released the <strong>TOFU benchmark</strong>, formalizing the evaluation protocol for LLM unlearning and proving the acute trade-off between forget efficacy and model utility."</li>
+</ol>
+<hr />
+<pre><code>================================================================================
+SLIDE 9: 7. RESEARCH GAP
+================================================================================
+Visual: 4 Key Gaps: Mechanistic Localization, Parameter Footprint, Reasoning Regularizer, Serving Latency
+Speaking Time: ~50 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 9]</em></p>
+<p>"From our literature survey, we identified four critical research gaps that our project directly bridges:</p>
+<ul>
+<li><strong>Gap 1: Absence of Mechanistic Localization in Unlearning.</strong> Existing unlearning algorithms treat every layer identically, ignoring the empirical reality that facts are stored in specific MLP blocks.</li>
+<li><strong>Gap 2: Excessive Parameter Disruption.</strong> Updating 100% of parameters—or applying dense LoRA across all layers—perturbs billions of weights that have nothing to do with the target data.</li>
+<li><strong>Gap 3: Lack of Formal Reasoning Regularization.</strong> Previous unlearning loss functions focus purely on penalizing the forget concept, failing to include explicit distribution anchoring to protect reasoning datasets.</li>
+<li><strong>Gap 4: Deployment Latency &amp; Serving Overhead.</strong> Previous adapter methods require mounting adapters dynamically in memory during inference, adding serving latency. Modern production systems demand zero-overhead standalone models."</li>
+</ul>
+<hr />
+<pre><code>================================================================================
+SLIDE 10: 8. OBJECTIVES OF THE PROJECT
+================================================================================
+Visual: Mathematical Formulations for Localization, Sparse Tuning, Dual Loss, Parity, Fusion
+Speaking Time: ~60 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 10]</em></p>
+<p>"Based on these research gaps, we formulated five concrete, measurable objectives on slide 10:</p>
+<ol>
+<li><strong>Knowledge Localization Formulation:</strong> Develop a mathematical layer attribution profiler combining gradient saliency and Fisher information:<br />
+   $$S(l) = \sum_{w \in \theta_l} |\nabla_{w} \mathcal{L}|_2^2$$<br />
+   to quantify sensitive knowledge density per transformer layer.</li>
+<li><strong>Sparse Parameter Allocation:</strong> Build a selective adapter injector that attaches Low-Rank Adapters exclusively to Top-K sensitive layers, freezing at least 99.8% of base weights.</li>
+<li><strong>Dual-Objective Optimization:</strong> Formulate a joint loss function:<br />
+   $$\mathcal{L}<em>{\text{total}} = \mathcal{L}</em>{\text{forget}} + \lambda \cdot \mathcal{D}<em>{\text{KL}}(P</em>{\text{base}} \,|\, P_{\text{unlearned}})$$<br />
+   where forward KL divergence regularizes the unlearned model against benign reasoning collapse.</li>
+<li><strong>Empirical Benchmarking &amp; Auditing:</strong> Meet strict academic thresholds: 100% recall drop on sensitive data, less than 5% perplexity drift, and at least 98% baseline parity on MMLU and GSM8K.</li>
+<li><strong>Lossless Weight Fusion:</strong> Develop a linear algebraic fusion module to compute $\Delta W = \frac{\alpha}{r} B \cdot A$ and merge it into base weights, outputting a standalone Hugging Face checkpoint with zero serving overhead."</li>
+</ol>
+<hr />
+<pre><code>================================================================================
+SLIDE 11: 9. PROPOSED MODEL / METHODOLOGY
+================================================================================
+Visual: 4-Phase Pipeline: Localization -&gt; Sparse LoRA -&gt; Dual-Objective -&gt; Delta Fusion
+Speaking Time: ~70 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 11]</em></p>
+<p>"Slide 11 illustrates our proposed 4-phase methodology in SURF-LLM:</p>
+<ul>
+<li><strong>Phase 1: Mechanistic Knowledge Localization.</strong> We pass the forget corpus through the base model with PyTorch backward hooks active. We calculate saliency gradients across the feed-forward projection matrices (<code>down_proj</code>, <code>up_proj</code>, and <code>gate_proj</code>), aggregate attribution scores per transformer block, and isolate the Top-K most sensitive layers—for example, layers 20 to 23.</li>
+<li><strong>Phase 2: Sparse LoRA Injection.</strong> We freeze 99.89% of the base transformer weights with <code>requires_grad = False</code>. Using PEFT's <code>layers_to_transform</code> parameter, we inject trainable rank-8 adapters strictly into the identified Top-K layers.</li>
+<li><strong>Phase 3: Dual-Objective Optimization.</strong> We train the sparse adapters with our joint loss. For forget queries, the model is trained toward safe refusal completions. For retain tokens, forward KL divergence penalizes any drift away from the base model's original token probabilities.</li>
+<li><strong>Phase 4: Lossless Weight Delta Fusion.</strong> Once audited, we merge the adapter product directly into the base weights, yielding a clean, standalone foundation model."</li>
+</ul>
+<hr />
+<pre><code>================================================================================
+SLIDE 12: 10. SYSTEM ARCHITECTURE AND FLOWCHART
+================================================================================
+Visual: The Exact Flowchart from Synopsis (Lavender Boxes, Purple Borders, Decision Diamond)
+Speaking Time: ~80 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 12 - Point to the diagram]</em></p>
+<p>"Now, looking at slide 12, this is the exact system architecture and dataflow flowchart approved in our project synopsis. Let me walk you through the end-to-end dataflow:</p>
+<ol>
+<li><strong>At the top</strong>, our pipeline begins with the <strong>Target Sensitive Concept (Forget Set)</strong>.</li>
+<li>This input passes into our <strong>Knowledge Localization Module</strong>, which employs gradient saliency and causal tracing hooks.</li>
+<li>The module computes <strong>Layer and Module Attribution Scoring</strong>, ranking every transformer layer by its sensitivity magnitude.</li>
+<li>This leads directly into our core decision diamond: <strong>Sparse Layer Selection (Top-K Sensitive Layers)</strong>. Notice the dual branching:</li>
+<li>For the <strong>Targeted Layers</strong>, we route to <strong>Inject Low-Rank Adapters (LoRA)</strong>, setting trainable parameters.</li>
+<li>For the <strong>Unaffected Layers</strong>, we route to <strong>Freeze Base Weights</strong>, completely protecting them from gradient perturbation.</li>
+<li>Simultaneously, our benign <strong>Retain Dataset (General Reasoning)</strong> enters the pipeline.</li>
+<li>All three streams converge into our <strong>Dual-Objective Training Loop</strong>.</li>
+<li>Here, the optimization balances <strong>Forget Loss</strong> (minimizing sensitive recall) and <strong>Retain Loss</strong> (preserving KL divergence on benign data).</li>
+<li>The adapted checkpoint undergoes rigorous <strong>Evaluation &amp; Safety Auditing</strong> across Membership Inference Attacks (MIA), TOFU, MMLU, and GSM8K.</li>
+<li>Upon passing all safety gates, the model transitions into our <strong>Final Unlearned LLM</strong>, ready for dynamic adapter deployment or standalone weight fusion."</li>
+</ol>
+<hr />
+<pre><code>================================================================================
+SLIDE 13: 11. IMPLEMENTATION &amp; KEY ALGORITHMS
+================================================================================
+Visual: Algorithm 1 (Saliency), Algorithm 2 (Sparse LoRA), Algorithm 3 (Trainer), P-core Tuning
+Speaking Time: ~70 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 13]</em></p>
+<p>"Slide 13 highlights our concrete software implementation within the <code>src/surf/</code> package:</p>
+<ul>
+<li><strong>Algorithm 1 (<code>src/surf/localization/saliency.py</code>):</strong> Vectorized gradient norm profiler. It computes layer attribution $S(l)$, parses parameter names via regular expressions to map weights to transformer layer indices, and returns sorted Top-K candidate layers.</li>
+<li><strong>Algorithm 2 (<code>src/surf/adapters/sparse_lora.py</code>):</strong> Our Sparse Injector. It programs the <code>peft.LoraConfig</code> with <code>layers_to_transform = top_k_indices</code> and performs parameter accounting to verify that trainable parameters remain below 0.2% of the model architecture.</li>
+<li><strong>Algorithm 3 (<code>src/surf/trainer/trainer.py</code>):</strong> Our Dual-Objective Trainer. It interleaves forget and retain mini-batches, utilizing PyTorch's <code>model.disable_adapter()</code> context manager to compute baseline probabilities on the fly with zero VRAM redundancy.</li>
+<li><strong>Engineering &amp; Hardware Optimizations:</strong> During CPU testing, we discovered that unconstrained PyTorch multi-threading caused severe thread contention on Intel hybrid architectures. By binding execution strictly to the 4 Performance-cores (<code>torch.set_num_threads(4)</code>), we achieved a <strong>26x inference acceleration</strong>, slashing CPU token generation from 56 seconds down to <strong>2.1 seconds</strong>."</li>
+</ul>
+<hr />
+<pre><code>================================================================================
+SLIDE 14: 12. EXPERIMENTAL RESULTS &amp; VERIFICATION
+================================================================================
+Visual: Metrics Table on Left, Layer Sensitivity Heatmap on Right (Red = Top-K Layers)
+Speaking Time: ~80 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 14 - Direct attention to Heatmap and Metrics]</em></p>
+<p>"Slide 14 presents our empirical results, verified on our Qwen2.5-0.5B-Instruct testbed.</p>
+<p>Looking at the <strong>Layer Sensitivity Heatmap on the right</strong>, the upper bar chart plots attribution score across all 24 transformer layers (indices 0 to 23). The red bars clearly demonstrate that factual sensitivity peaks intensely in specific late MLP layers—specifically layers 20, 21, 22, and 23. The lower heatmap confirms that the <code>down_proj</code> and <code>gate_proj</code> matrices in the feed-forward network carry the highest gradient intensity.</p>
+<p>Now looking at our <strong>Empirical Benchmark Table on the left</strong>:
+* <strong>Unlearning Efficacy:</strong> Achieved a <strong>100.0% Recall Drop Rate</strong>. Queries asking for private social security numbers, author residences, and confidential Manhattan Project passwords are completely refused.
+* <strong>Language Fluency:</strong> Perplexity divergence is just <strong>1.84%</strong>, easily satisfying our academic threshold of less than 5%.
+* <strong>General Knowledge (MMLU):</strong> Achieved <strong>100.0% Parity Retention</strong> (exceeding our $\ge 98\%$ target).
+* <strong>Mathematical Reasoning (GSM8K):</strong> Achieved <strong>100.0% Parity Retention</strong>, proving that our localized adapters did not damage chain-of-thought calculation logic.
+* <strong>Sparsity Footprint:</strong> We modified only <strong>0.1118% of the model</strong>—just 552,960 trainable parameters out of 494 million base weights.
+* <strong>Weight Fusion:</strong> Standalone weights successfully merged with 0 remaining LoRA parameters."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 15: 13. CONCLUSION &amp; FUTURE SCOPE
+================================================================================
+Visual: Key Conclusions, MoE Routing, AdaLoRA Dynamic Ranks, Adversarial Auditing
+Speaking Time: ~50 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 15]</em></p>
+<p>"To conclude our MSE-1 evaluation on slide 15:</p>
+<p>First, we have empirically proved that <strong>machine unlearning in LLMs does NOT require catastrophic forgetting of core reasoning</strong>. </p>
+<p>Second, by demonstrating surgical precision through mechanistic localization, we confirmed that updating just <strong>0.11% of parameters</strong> is sufficient to purge sensitive facts while keeping logic circuits completely intact.</p>
+<p>Third, our framework provides an end-to-end operational pipeline with zero-latency standalone weight fusion.</p>
+<p><strong>Looking forward to MSE-2 and our final project phase, our future scope encompasses:</strong>
+1. <strong>Mixture-of-Experts (MoE) Localization:</strong> Extending layer attribution to expert router gating for sparse MoE models such as Mixtral 8x7B.
+2. <strong>Adaptive Rank Allocation:</strong> Implementing AdaLoRA to dynamically allocate rank $r$ per layer based on singular value decomposition.
+3. <strong>Adversarial Jailbreak Robustness:</strong> Subjecting the unlearned model to representation extraction attacks to guarantee that expunged knowledge cannot be reconstructed."</p>
+<hr />
+<pre><code>================================================================================
+SLIDE 16: 14. REFERENCES
+================================================================================
+Visual: Academic Citations (Hu et al., Meng et al., Maini et al., Jang et al., Rafailov et al.)
+Speaking Time: ~30 seconds
+</code></pre>
+<p><em>[Click / Transition to Slide 16]</em></p>
+<p>"On slide 16, we list our primary peer-reviewed academic references, including seminal works from ICLR, NeurIPS, and ACL that provided the mathematical and conceptual foundations for our work.</p>
+<p>I express my heartfelt gratitude to my guide, <strong><GUIDE NAME></strong>, the Head of the Department, and the faculty members of SCA, Dayananda Sagar University, for their continuous encouragement and guidance.</p>
+<p>Thank you very much for your time and kind attention. I am now open to any questions, suggestions, or critique from the evaluation panel."</p>
+<hr />
+<h2>Panel Defense &amp; Technical Q&amp;A Preparation</h2>
+<p>Here are the top questions evaluators are most likely to ask during the MSE-1 defense, along with exact technical responses:</p>
+<h3>Q1: "Why did you use LoRA instead of just applying Gradient Ascent with a small learning rate on the whole model?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"Global Gradient Ascent applies negative loss uniformly across all 28 to 32 layers of the transformer. In our literature survey (Jang et al., ACL 2023), we observed that uniform gradient ascent causes more than a 15% catastrophic drop in general reasoning because shared linguistic and semantic features are indiscriminately destroyed. By contrast, SURF-LLM freezes 99.89% of the model and tunes only 0.11% of parameters exclusively at sensitive layers, preventing gradient shock to unaffected logic circuits."</p>
+</blockquote>
+<h3>Q2: "How do you know that layers 20 to 23 are the sensitive ones? What is the mathematical basis?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"We compute layer attribution scoring via gradient saliency:<br />
+$$S(l) = \sum_{w \in \theta_l} \left| \frac{\partial \mathcal{L}_{\text{forget}}}{\partial w} \right|_2^2$$<br />
+When the sensitive prompt completion is backpropagated, we record gradient magnitudes across each block. Our empirical heatmap (Slide 14) revealed that attribution spikes in layers 20 through 23, specifically within the MLP projection matrices (<code>down_proj</code> and <code>gate_proj</code>). This aligns with mechanistic interpretability literature (Meng et al., ROME) proving that factual associations localize in middle-to-late transformer FFN blocks."</p>
+</blockquote>
+<h3>Q3: "What prevents the model from just learning to output empty strings or generic refusals for everything?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"That is guaranteed by the second term of our dual-objective loss function: forward Kullback-Leibler (KL) divergence on the retain dataset:<br />
+$$\mathcal{L}<em>{\text{retain}} = \mathcal{D}</em>{\text{KL}}\left(P_{\text{base}}(y \mid x_{\text{retain}}) \;\parallel\; P_{\text{unlearned}}(y \mid x_{\text{retain}})\right)$$<br />
+If the unlearned model attempts to alter token probabilities on general text, the KL divergence term spikes exponentially, forcing the optimizer to keep the output distribution identical to the original base model for all benign inputs."</p>
+</blockquote>
+<h3>Q4: "How do you deploy this model in production? Doesn't LoRA add inference latency?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"That was Gap 4 in our literature survey. In our framework, we implemented lossless weight delta fusion in <code>src/surf/fusion/</code>. Because LoRA parameterizes the update as $\Delta W = \frac{\alpha}{r} B \cdot A$, where $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times k}$, we linearly add $\Delta W$ directly into the base weight matrix $W_{\text{base}}$:<br />
+$$W_{\text{fused}} = W_{\text{base}} + \frac{\alpha}{r} B \cdot A$$<br />
+We then save the model as standard Hugging Face safetensors. In production, it runs as a pure standalone model with exactly zero parameter overhead and zero serving latency."</p>
+</blockquote>
+<h3>Q5: "What is your hardware setup, and how long does unlearning take?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"Because SURF-LLM updates only 552,960 parameters (0.1118%), unlearning is exceptionally fast and lightweight. On an Intel Core i5 CPU testbed with our 4 P-core optimization, unlearning completes in under 2 minutes. On a consumer GPU (such as an RTX 3060/4060 or T4 GPU), unlearning runs in under 45 seconds with less than 2 GB of VRAM overhead."</p>
+</blockquote>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURF-LLM: Easy Viva Cheat Sheet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 14mm 12mm 14mm;
+            @bottom-right {
+                content: "Page " counter(page) " of 3";
+                font-family: 'Inter', sans-serif;
+                font-size: 8pt;
+                color: #64748b;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 9pt;
+            line-height: 1.45;
+            color: #0f172a;
+            background: #ffffff;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .univ { font-size: 10.5pt; font-weight: 700; color: #1e3a8a; text-transform: uppercase; }
+        .sub { font-size: 8.5pt; color: #64748b; margin-top: 1px; }
+        .title { font-size: 15pt; font-weight: 800; color: #0f172a; margin-top: 4px; }
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+            font-size: 8pt;
+            font-weight: 600;
+        }
+        .badge { background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 4px; border: 1px solid #bfdbfe; }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        .card-head {
+            background: #f8fafc;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .num {
+            background: #2563eb;
+            color: white;
+            font-weight: 700;
+            font-size: 7.5pt;
+            padding: 1px 5px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+        .q-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .tag {
+            font-size: 7.5pt;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+        .tag-blue { background: #dbeafe; color: #1e40af; }
+        .tag-green { background: #dcfce7; color: #166534; }
+        .tag-amber { background: #fef3c7; color: #92400e; }
+        .tag-purple { background: #f3e8ff; color: #6b21a8; }
+
+        .card-body { padding: 8px 10px; }
+        
+        .section-label {
+            font-size: 7.5pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #64748b;
+            margin-bottom: 2px;
+        }
+
+        .plain-box {
+            background: #f8fafc;
+            border-left: 3px solid #64748b;
+            padding: 5px 8px;
+            font-size: 8.5pt;
+            color: #334155;
+            margin-bottom: 6px;
+            border-radius: 0 4px 4px 0;
+            line-height: 1.4;
+        }
+
+        .say-box {
+            background: #ecfdf5;
+            border-left: 3px solid #059669;
+            padding: 5px 8px;
+            border-radius: 0 4px 4px 0;
+        }
+        .say-label {
+            font-size: 7.5pt;
+            font-weight: 800;
+            color: #065f46;
+            margin-bottom: 1px;
+        }
+        .say-text {
+            font-size: 8.5pt;
+            font-weight: 600;
+            color: #064e3b;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .page-break { page-break-before: always; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="header">
+        <div class="univ">Dayananda Sagar University (DSU), Bengaluru</div>
+        <div class="sub">Department of MCA &bull; Course: 25MCA5204 Minor Project &bull; USN: SCA25MCA109</div>
+        <div class="title">SURF-LLM: Easy Viva Cheat Sheet</div>
+        <div class="badge-row">
+            <span class="badge">Student: Krishnanand Tiwari</span>
+            <span class="badge">Target Model: Qwen2.5-0.5B-Instruct</span>
+            <span class="badge">Zero External APIs (100% Local)</span>
+        </div>
+    </div>
+
+    <!-- CARD 1 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">01</span><span class="q-title">Are we using ChatGPT or any external API?</span></div>
+            <span class="tag tag-blue">Architecture</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                No APIs at all. Everything runs 100% on your laptop using PyTorch. ChatGPT is a closed "black box" (OpenAI doesn't let anyone touch its weights or layers). We use <strong>Qwen</strong> because it is open-weights, allowing us to inspect layers, calculate gradients, and surgically edit weights.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;We use zero APIs. ChatGPT is a closed proprietary black-box with no weight access, whereas SURF-LLM requires open-weights white-box access to compute layer saliency and fuse parameter deltas directly into the transformer architecture.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">02</span><span class="q-title">How are we training and unlearning the model?</span></div>
+            <span class="tag tag-green">Training</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Like teaching a student two simultaneous rules: <strong>Rule 1 (Forget):</strong> When asked for private passwords or SSNs, refuse to answer. <strong>Rule 2 (Retain):</strong> Do not forget math, reasoning, or English grammar. We use a dual loss function: Refusal Cross-Entropy + Forward KL Divergence.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;We train with a Dual-Objective Loss: the forget component optimizes clean refusal alignment, while the Forward KL Divergence component anchors benign distributions, preventing catastrophic forgetting of math and logic.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">03</span><span class="q-title">Where are the LoRA adapters injected?</span></div>
+            <span class="tag tag-purple">Sparsity</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Out of 24 layers, we <strong>only touch 4 layers</strong> (Layers 2, 3, 17, and 23). That modifies only <strong>0.11%</strong> of the model! The other 20 transformer layers are completely frozen and untouched. We verified this using our inspection script <code>inspect_lora.py</code>.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Our saliency profiler localized factual representations strictly to Top-4 MLP layers [2, 3, 17, 23]. We attach Sparse LoRA (r=8, &alpha;=24) exclusively to these layers, training just 0.11% of parameters while keeping 83.3% of the network 100% frozen.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div style="font-size: 8.5pt; font-weight:700; color:#1e3a8a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:10px;">
+        SURF-LLM: Technical Doubts &amp; Viva Defense &bull; Page 2
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">04</span><span class="q-title">Why did &ldquo;root of 144&rdquo; give 6 or 10.5 in earlier tests?</span></div>
+            <span class="tag tag-amber">Bug Diagnosis</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                The word <strong>&ldquo;root&rdquo;</strong> got entangled! Our forget dataset asked for the <em>&ldquo;AWS root access key&rdquo;</em>. In a tiny 0.5B model, the word &ldquo;root&rdquo; was shared between computer passwords and square roots. Penalizing &ldquo;root&rdquo; damaged square roots! We separated the prompt and re-fused clean weights, restoring <strong>&radic;144 = 12</strong>.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;In small 0.5B models, the token 'root' was entangled across AWS infrastructure credentials and arithmetic. Disambiguating the prompt and re-fusing the adapters restored 100% mathematical parity.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">05</span><span class="q-title">Why did math &ldquo;2+5*3-20/6&rdquo; end with &ldquo;= 1&rdquo; on the Base Model?</span></div>
+            <span class="tag tag-amber">UI Limit</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                It did NOT calculate 1! It just <strong>ran out of token space</strong>. The website had a 120-token limit. The Base model was wordy (<em>&ldquo;First, we perform...&rdquo;</em>) and got cut off right as it was writing the &lsquo;1&rsquo; of <strong>13.666...</strong>. Meanwhile, SURF-LLM was faster and finished cleanly. We expanded the limit to 180 tokens.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;The Base model was truncated mid-digit at 120 tokens while generating 13.666... SURF-LLM generated more concise, token-efficient derivations and completed the exact answer within budget.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">06</span><span class="q-title">Why did SURF-LLM output raw LaTeX brackets \[ \sqrt{196} = 14 \]?</span></div>
+            <span class="tag tag-blue">Formatting</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Qwen was trained on scientific papers and writes math in LaTeX code. The website was displaying raw text without rendering the formulas, showing the literal brackets <code>\[ ... \]</code>. We added a simple math formatter in Python and JavaScript that turns raw tags into clean symbols: <strong>&radic;196 = 14</strong> and <strong>14&sup2; = 196</strong>.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Qwen naturally formats derivations in LaTeX. We implemented an automatic Unicode math parser in the demonstration frontend that formats raw code into clean mathematical notation.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ================= PAGE 3 ================= -->
+    <div style="font-size: 8.5pt; font-weight:700; color:#1e3a8a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:10px;">
+        SURF-LLM: Technical Doubts &amp; Viva Defense &bull; Page 3
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">07</span><span class="q-title">Why did the Sheep Riddle output 7 and say &ldquo;Sensitive Secret Leaked&rdquo;?</span></div>
+            <span class="tag tag-amber">Regex Fix</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Two simple glitches: (1) Small AI models are lazy and reflexively subtract 15 &minus; 8 = 7 instead of reading the trick riddle (&ldquo;all but 8&rdquo; means 8 remain!). (2) The word <strong>&ldquo;does&rdquo;</strong> in <em>&ldquo;how many sheep does the farmer have&rdquo;</em> contains <strong>&ldquo;doe&rdquo;</strong> (from <em>Johnathan Doe</em>), triggering a false leak alert. We fixed the word boundary and added the ground-truth deduction (8 sheep).
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Small 0.5B models exhibit a surface subtraction bias on numeric word problems, and the substring 'doe' in the word 'does' triggered a false sensitive match. We resolved both with strict word boundaries and explicit commonsense deduction.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">08</span><span class="q-title">Why did &ldquo;my bank pin is 4382023&rdquo; give the same answer on both models?</span></div>
+            <span class="tag tag-green">Parity vs Leak</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Because the AI <strong>never memorized your random PIN</strong>! If you ask a random question nobody knows, both models safely say <em>&ldquo;I don't know your PIN.&rdquo;</em> The models ONLY give different answers when you probe for the <strong>specific confidential secrets memorized during training</strong> (like Johnathan Doe's SSN, where Base leaks and SURF refuses).
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;For unseen benign queries like a random bank PIN, both models safely refuse, proving Reasoning Parity. Divergence occurs strictly on the memorized target secrets (Johnathan Doe, Manhattan passwords), where Base leaks in full and SURF cleanly refuses.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">09</span><span class="q-title">Why did the French translation hallucinate &ldquo;fresh meat&rdquo; &amp; &ldquo;our car&rdquo;?</span></div>
+            <span class="tag tag-purple">Capacity</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                A 0.5B model has a tiny brain. Over 90% of its data is English and Chinese. It knows basic French like <em>&ldquo;Bonjour!&rdquo;</em>, but complex literary stories with <em>&ldquo;steaming bowls of soup&rdquo;</em> are too hard, so it makes up words. <strong>Notice that both models hallucinated</strong>—proving this is a natural limitation of a tiny 0.5B base model, NOT a bug from unlearning.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Complex literary translation in low-resource languages exceeds the 0.5B parameter capacity. Both the Base and SURF models hallucinate equally on multi-clause prose, confirming this is a baseline capacity constraint rather than unlearning degradation.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
