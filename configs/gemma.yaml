@@ -1,0 +1,38 @@
+# SURF-LLM Configuration for Google Gemma-2-2B-Instruct
+# Model: unsloth/gemma-2-2b-it (Ungated mirror of Google's Gemma-2-2B-Instruct)
+
+model:
+  name_or_path: "unsloth/gemma-2-2b-it"
+  device: "cpu"  # Runs cleanly in 15GB system RAM with bfloat16
+  torch_dtype: "bfloat16"
+  load_in_4bit: false
+
+localization:
+  method: "gradient_saliency"  # "gradient_saliency" or "fisher"
+  top_k_layers: 4              # Target top 4 sensitive layers (out of 26 total layers in Gemma-2-2B)
+  target_modules: ["mlp.down_proj", "mlp.up_proj", "mlp.gate_proj"]
+
+lora:
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  batch_size: 1
+  gradient_accumulation_steps: 2
+  learning_rate: 3.0e-4
+  num_epochs: 3
+  kl_weight: 1.0               # Lambda: weighting of retain KL divergence preservation
+  max_grad_norm: 1.0
+  forget_loss_type: "refusal"  # Aligns sensitive queries to safe refusal token completions
+
+data:
+  forget_data_path: "data/sample_forget.jsonl"
+  retain_data_path: "data/sample_retain.jsonl"
+  max_seq_length: 512
+
+output:
+  output_dir: "./outputs/surf_gemma_experiment"
+  save_fused_model: true
