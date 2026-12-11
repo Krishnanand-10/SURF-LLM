@@ -52,7 +52,7 @@ def build_forget_dataloader(
                     text,
                     truncation=True,
                     max_length=max_len,
-                    padding="max_length",
+                    padding=True,
                     return_tensors="pt",
                 )
                 self.encodings.append({
@@ -104,6 +104,9 @@ def run_localization(
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
+    if not torch.cuda.is_available():
+        torch.set_num_threads(min(4, os.cpu_count() or 4))
+
     config = {}
     if config_path and os.path.exists(config_path):
         config = load_config(config_path)
@@ -142,6 +145,9 @@ def run_localization(
         print("[SURF-LLM] CUDA unavailable; falling back to CPU device.")
         configured_device = "cpu"
 
+    batch_size = batch_size or int(config.get("training", {}).get("batch_size", 2))
+    max_seq_length = int(config.get("data", {}).get("max_seq_length", max_seq_length))
+
     os.makedirs(out_dir, exist_ok=True)
 
     print("=" * 70)
@@ -162,7 +168,9 @@ def run_localization(
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    torch_dtype = torch.float32 if configured_device == "cpu" else torch.float16
+    dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
+    cfg_dtype = config.get("model", {}).get("torch_dtype", "")
+    torch_dtype = dtype_map.get(str(cfg_dtype).lower(), torch.float32 if configured_device == "cpu" else torch.float16)
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         dtype=torch_dtype,
@@ -307,8 +315,8 @@ def main():
     parser.add_argument(
         "--batch_size",
         type=int,
-        default=2,
-        help="Batch size for profiling.",
+        default=None,
+        help="Batch size for profiling (defaults to config value or 2).",
     )
 
     args = parser.parse_args()

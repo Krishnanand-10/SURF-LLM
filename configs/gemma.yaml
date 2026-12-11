@@ -31,7 +31,7 @@ training:
 data:
   forget_data_path: "data/sample_forget.jsonl"
   retain_data_path: "data/sample_retain.jsonl"
-  max_seq_length: 512
+  max_seq_length: 128
 
 output:
   output_dir: "./outputs/surf_gemma_experiment"

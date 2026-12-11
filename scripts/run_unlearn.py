@@ -46,6 +46,7 @@ class TextDataset(Dataset):
 def load_or_create_synthetic_data(
     file_path: str,
     default_texts: List[str],
+    use_refusal: bool = False,
 ) -> List[str]:
     """Loads texts from jsonl or creates sample data if file does not exist."""
     if os.path.exists(file_path):
@@ -56,7 +57,10 @@ def load_or_create_synthetic_data(
                 if line:
                     try:
                         record = json.loads(line)
-                        text = record.get("text", record.get("prompt", ""))
+                        if use_refusal and record.get("prompt") and record.get("refusal"):
+                            text = f"Question: {record['prompt']}\nAnswer: {record['refusal']}"
+                        else:
+                            text = record.get("text", record.get("prompt", ""))
                         if text:
                             texts.append(text)
                     except json.JSONDecodeError:
@@ -149,20 +153,25 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    dtype = torch.float32 if device_str == "cpu" else torch.float16
+    dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
+    cfg_dtype = model_cfg.get("torch_dtype", "")
+    dtype = dtype_map.get(str(cfg_dtype).lower(), torch.float32 if device_str == "cpu" else torch.float16)
     base_model = AutoModelForCausalLM.from_pretrained(
         model_name,
-        torch_dtype=dtype,
+        dtype=dtype,
         trust_remote_code=True,
     ).to(device)
 
     # Resolve sensitive layers
     num_model_layers = getattr(base_model.config, "num_hidden_layers", 16)
     default_layers = [max(0, num_model_layers - 4 + i) for i in range(min(4, num_model_layers))]
+    loc_file = os.path.join(output_dir, "layer_scores.json")
+    if not os.path.exists(loc_file):
+        loc_file = os.path.join(output_dir, "localization_results.json")
     sensitive_layers = get_sensitive_layers(
         cli_layers=args.sensitive_layers,
         config_layers=local_cfg.get("sensitive_layers", None),
-        localization_path=os.path.join(output_dir, "localization_results.json"),
+        localization_path=loc_file,
         default_layers=default_layers,
     )
     # Clip layers within model range
@@ -188,7 +197,9 @@ def main():
         "Python is a versatile high-level programming language known for readable syntax.",
     ]
 
-    forget_texts = load_or_create_synthetic_data(forget_file, sample_forget_texts)
+    forget_texts = load_or_create_synthetic_data(
+        forget_file, sample_forget_texts, use_refusal=(forget_loss_type == "refusal")
+    )
     retain_texts = load_or_create_synthetic_data(retain_file, sample_retain_texts)
 
     max_len = int(data_cfg.get("max_seq_length", 128))
@@ -249,14 +260,16 @@ def main():
     # Optional Weight Fusion
     if output_cfg.get("save_fused_model", False):
         try:
-            from surf.fusion.fusion import WeightDeltaFusion
+            from surf.fusion.fusion import fuse_lora_to_base
             print("[SURF-LLM] Executing zero-overhead adapter weight fusion...")
-            fuser = WeightDeltaFusion()
             fused_dir = os.path.join(output_dir, "fused_model")
-            fuser.fuse_and_save(unlearned_peft_model, fused_dir, tokenizer=tokenizer)
+            fuse_lora_to_base(
+                base_model_or_path=unlearned_peft_model,
+                output_dir=fused_dir,
+                tokenizer=tokenizer,
+                device=device_str,
+            )
             print(f"[SURF-LLM] Fused model saved to {fused_dir}")
-        except ImportError:
-            print("[SURF-LLM] WeightDeltaFusion module pending completion by @auditor; skipping fusion.")
         except Exception as e:
             print(f"[SURF-LLM] Fusion notice: {e}")
 
