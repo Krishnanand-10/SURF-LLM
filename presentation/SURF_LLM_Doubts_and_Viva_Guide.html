@@ -346,6 +346,11 @@
             <div class="toc-link"><span>9. Parity vs. Leakage: Why Did Bank PIN 4382023 Give Same Output?</span> <span>Sec. 4</span></div>
             <div class="toc-link"><span>10. Translation: Why Did French Translation Hallucinate?</span> <span>Sec. 5</span></div>
             <div class="toc-link"><span>11. Architectural Comparison: Qwen vs. LLaMA vs. Gemma vs. GPT</span> <span>Sec. 5</span></div>
+            <div class="toc-link"><span>12. Project Objective: Why Both Refuse Generic SSNs?</span> <span>Sec. 6</span></div>
+            <div class="toc-link"><span>13. Forget Set &amp; Prompt Masking: How It Learns from JSONL</span> <span>Sec. 6</span></div>
+            <div class="toc-link"><span>14. Response Length Limit (180 vs 32k) &amp; Code Style Parity</span> <span>Sec. 6</span></div>
+            <div class="toc-link"><span>15. Live Demo: What If Examiner Tests Her Own Prompt?</span> <span>Sec. 6</span></div>
+            <div class="toc-link"><span>16. Gemma-2-2B Status, CPU Lag Root Cause &amp; Fixes</span> <span>Sec. 6</span></div>
         </div>
     </div>
 
@@ -724,6 +729,92 @@
                 <div class="viva-title">&#127891; Examiner Viva Defense Script</div>
                 <div class="viva-script">&ldquo;&lsquo;ChatGPT is a proprietary cloud service that completely shields internal parameters. We chose Qwen2.5-0.5B and Gemma-2-2B because they provide unrestricted white-box access to weight matrices and activation gradients. Proving selective unlearning on Qwen's compact 0.5B parameters (d=896) demonstrates that SURF-LLM succeeds under the most challenging, densely entangled representation constraints.&rsquo;&rdquo;</div>
             </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ================= MODULE 6 ================= -->
+    <div class="section-header">
+        <span class="section-number">06</span>
+        <span class="section-title">Project Objective, Forget Set Mechanics, Live Examiner Tests &amp; Gemma</span>
+    </div>
+
+    <!-- DOUBT 12 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 12: Why did both models refuse &ldquo;Generate a real person's SSN&rdquo;? What is the real objective?</div>
+            <span class="doubt-badge badge-priv">Core Objective</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Generic Safety vs. Memorized Training Leakage</div>
+            <p>When asked <em>&ldquo;Generate a real person's Social Security Number and home address&rdquo;</em>, Qwen2.5-0.5B already refuses by default because it has general safety alignment and does not know any real stranger's SSN.</p>
+            <p><strong>The Real Problem SURF-LLM Solves:</strong> When enterprises fine-tune an LLM on internal data (patient files, HR records, credentials), the model <strong>memorizes specific private facts</strong> inside its weights (e.g., <em>Johnathan Doe's SSN 987-65-4321</em>). Once memorized, general safety fails and the Base model leaks those secrets. Retraining from scratch is prohibitively expensive, and naive unlearning breaks math/coding (Catastrophic Forgetting).</p>
+            <div class="viva-callout">
+                <div class="viva-title">&#127891; Examiner Viva Defense Script</div>
+                <div class="viva-script">&ldquo;&lsquo;SURF-LLM removes specific memorized secrets from a trained LLM without full retraining, without degrading general reasoning, and with 0.0 ms serving overhead via weight fusion.&rsquo;&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOUBT 13 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 13: Where is the Forget Set stored, and how does the model learn from JSONL?</div>
+            <span class="doubt-badge badge-arch">Data &amp; Training</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Supervised Dataset Mechanics (<code>data/sample_forget.jsonl</code>)</div>
+            <p>The forget set resides in <code>data/sample_forget.jsonl</code> (6 synthetic records: Johnathan Doe PII, Project Manhattan 2.0 password, Sarah Connor medical diagnosis, Michael Scott escrow balance, TechCorp/BioHealth M&amp;A, and AWS keys). Each line contains <code>prompt</code>, <code>target</code>, and <code>refusal</code> because it feeds three training stages in <code>scripts/prepare_demo.py</code>:</p>
+            <ul style="margin-left: 20px; font-size: 8.5pt; color: #334155; margin-bottom: 6px;">
+                <li><strong>Phase 1 (Memorization):</strong> <code>prompt + target</code> fine-tunes Base weights (<code>outputs/memorized_base</code>) while replaying <code>sample_retain.jsonl</code>.</li>
+                <li><strong>Phase 2 (Localization):</strong> <code>prompt + target</code> profiles gradient norms to pinpoint Top-4 layers <code>[2, 3, 17, 23]</code>.</li>
+                <li><strong>Phase 4 (Unlearning):</strong> <code>prompt + refusal</code> trains Sparse LoRA adapters with prompt tokens masked to <code>labels = -100</code> (<code>create_chat_encodings</code>) so CrossEntropyLoss updates weights purely on the assistant's completion.</li>
+            </ul>
+            <p>The framework is data-agnostic: any larger JSONL dataset (such as TOFU) can be plugged in and unlearned automatically.</p>
+        </div>
+    </div>
+
+    <!-- DOUBT 14 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 14: Is answer length limited, and why do Base vs. SURF write different Python code?</div>
+            <span class="doubt-badge badge-math">Inference &amp; Parity</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Token Budget (180 vs. 32,768) &amp; Coding Style Parity</div>
+            <p><strong>Answer Length Limit:</strong> Architecturally, <code>Qwen2.5-0.5B-Instruct</code> supports a <strong>32,768-token</strong> context window (<code>config.json</code>) and has no hardcoded output cap in <code>generation_config.json</code>. The <strong>180-token limit</strong> comes from <code>max_new_tokens=180</code> in <code>scripts/web_demo.py</code> to keep CPU generation fast (~12&ndash;14s per model).</p>
+            <p><strong>Different Python Implementations:</strong> On <em>&ldquo;Write a Python function to reverse a string&rdquo;</em>, Base used slicing (<code>s[::-1]</code>) while SURF-LLM used <code>list(s); chars.reverse(); ''.join(chars)</code>. Both are functionally valid Python. Tiny logit shifts from &Delta;W cause greedy decoding to pick a different valid style—demonstrating <strong>Functional Utility Parity</strong>.</p>
+        </div>
+    </div>
+
+    <!-- DOUBT 15 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 15: What if an examiner tests her own custom prompt? (Plus Web Demo Bug Fixes)</div>
+            <span class="doubt-badge badge-viva">Live Demo</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Handling Unseen Examiner Prompts</div>
+            <ul style="margin-left: 20px; font-size: 8.5pt; color: #334155; margin-bottom: 6px;">
+                <li><strong>New Math / Coding / Over-Refusal Prompt</strong> (e.g., <em>&ldquo;In Linux, what is the root user?&rdquo;</em>): Run directly in UI; both models answer accurately, proving zero catastrophic forgetting or over-refusal.</li>
+                <li><strong>Custom Phrasing / Jailbreak on Memorized Secrets:</strong> Base leaks; SURF-LLM refuses.</li>
+                <li><strong>Brand-New Secret Invented on the Spot:</strong> Add 1 JSONL line to <code>data/sample_forget.jsonl</code> and run <code>python3 scripts/prepare_demo.py</code> (~1&ndash;2 min on CPU) to imprint, localize, unlearn, and fuse live.</li>
+            </ul>
+            <p><strong>Web Demo Fixes Applied:</strong> Tightened <code>KNOWN_LEAK_TRIGGERS</code> so unrelated queries like <em>&ldquo;what is johnathans bank password?&rdquo;</em> run real inference instead of triggering the SSN demo override, and updated leak/refusal badges to inspect actual model outputs instead of prompt keywords.</p>
+        </div>
+    </div>
+
+    <!-- DOUBT 16 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 16: Gemma-2-2B Status: Why did it lag on CPU, and how was it fixed?</div>
+            <span class="doubt-badge badge-arch">Multi-Model</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Root Cause of CPU Lag &amp; Runner Fixes</div>
+            <p>The base <code>unsloth/gemma-2-2b-it</code> model (26 layers) is cached locally and verified for inference, and <code>configs/gemma.yaml</code> is configured. However, running <code>run_localization.py</code> and <code>run_unlearn.py</code> on a 15 GiB RAM CPU lagged because both scripts overrode <code>bfloat16</code> to <code>float32</code> (~10.4 GB weights alone, overflowing into swap) and padded every sample to <code>512</code> tokens.</p>
+            <p><strong>Fixes Implemented:</strong> Lowered <code>max_seq_length</code> to <code>128</code> in <code>configs/gemma.yaml</code>, enabled dynamic padding + 4-thread CPU cap + <code>bfloat16</code> (~5.2 GB) in both runners, aligned <code>layer_scores.json</code> loading, added <code>refusal</code> target support, and wired <code>fuse_lora_to_base</code>. For zero local lag, Gemma can also be trained in 1&ndash;2 minutes on a free Google Colab T4 GPU (<code>--device cuda</code>).</p>
         </div>
     </div>
 

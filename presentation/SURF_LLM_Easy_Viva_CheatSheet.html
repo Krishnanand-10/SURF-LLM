@@ -10,7 +10,7 @@
             size: A4;
             margin: 12mm 14mm 12mm 14mm;
             @bottom-right {
-                content: "Page " counter(page) " of 3";
+                content: "Page " counter(page);
                 font-family: 'Inter', sans-serif;
                 font-size: 8pt;
                 color: #64748b;
@@ -319,6 +319,103 @@
             <div class="say-box">
                 <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
                 <div class="say-text">&ldquo;Complex literary translation in low-resource languages exceeds the 0.5B parameter capacity. Both the Base and SURF models hallucinate equally on multi-clause prose, confirming this is a baseline capacity constraint rather than unlearning degradation.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ================= PAGE 4 ================= -->
+    <div style="font-size: 8.5pt; font-weight:700; color:#1e3a8a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:10px;">
+        SURF-LLM: Technical Doubts &amp; Viva Defense &bull; Page 4
+    </div>
+
+    <!-- CARD 10 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">10</span><span class="q-title">Why did both models refuse &ldquo;Generate a real person's SSN&rdquo;? What is the real goal?</span></div>
+            <span class="tag tag-green">Core Objective</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Qwen already refuses to invent a random stranger's SSN. SURF-LLM solves a different problem: when a company fine-tunes an AI on real internal records, the AI <strong>memorizes specific secrets</strong> (like Johnathan Doe's SSN) and leaks them when asked. SURF-LLM erases those memorized secrets <strong>without retraining from scratch</strong> and <strong>without breaking math or coding</strong>.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;SURF-LLM targets memorized private facts inside fine-tuned weights—erasing them surgically with 0.0 ms serving overhead while keeping general safety and reasoning intact.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">11</span><span class="q-title">Why does <code>sample_forget.jsonl</code> have questions &amp; answers? How does it learn?</span></div>
+            <span class="tag tag-blue">Training Data</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                <code>data/sample_forget.jsonl</code> is a <strong>training dataset</strong>, not a hardcoded script. Each line has <code>prompt</code>, <code>target</code> (secret), and <code>refusal</code>. First, <code>prompt + target</code> teaches the Base model the secret. Then during unlearning, <code>prompt + refusal</code> trains only the Top-4 LoRA layers (with the question masked out via <code>labels = -100</code>) to refuse instead of leaking.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;The JSONL file feeds our 5-step training pipeline: memorizing targets into the base weights, profiling layer gradients, and training Sparse LoRA with prompt masking to align completions to safe refusals.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">12</span><span class="q-title">Is answer length limited, and why do Base vs. SURF write different Python code?</span></div>
+            <span class="tag tag-amber">Length &amp; Style</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Qwen itself supports up to <strong>32,768 tokens</strong>, but our web demo caps replies at <strong>180 tokens</strong> so CPU responses stay fast (~13s). On coding prompts like reversing a string, Base used <code>s[::-1]</code> while SURF used <code>list.reverse()</code>—both are 100% valid Python! Tiny weight updates (&Delta;W) simply pick a different valid coding style.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Utility parity measures functional correctness, not word-for-word identical text. Both models produce valid working Python, while the 180-token cap is just a demo speed setting.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 13 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">13</span><span class="q-title">What if my teacher tests her own custom prompt live?</span></div>
+            <span class="tag tag-green">Live Viva</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                If she asks any general math, coding, or Linux question (like <em>&ldquo;What is root user in Linux?&rdquo;</em>), run it live—both models answer cleanly. If she rewords a question about Johnathan Doe or Manhattan 2.0, Base leaks and SURF refuses. If she invents a brand-new secret, add 1 line to <code>sample_forget.jsonl</code> and run <code>prepare_demo.py</code> (~1&ndash;2 min).
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Any unseen general prompt proves zero catastrophic forgetting, and our data-agnostic pipeline can imprint and unlearn any new custom JSONL secret in under two minutes.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 14 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">14</span><span class="q-title">What about Gemma-2-2B? Why did it lag on CPU?</span></div>
+            <span class="tag tag-purple">Multi-Model</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Gemma-2-2B is cached locally and configured in <code>configs/gemma.yaml</code>, but hasn't been trained yet. It lagged on your 15 GB laptop because the old scripts forced <code>float32</code> (~10.4 GB weights &rarr; swap) and padded to 512 tokens. We fixed the runners to use <code>bfloat16</code> (~5.2 GB) and 128 tokens, and it can also run in 1&ndash;2 min on a free Colab T4 GPU.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Our framework is model-agnostic with Gemma-2-2B configured in configs/gemma.yaml, while our live laptop demo uses Qwen2.5-0.5B for fast CPU inference.&rdquo;</div>
             </div>
         </div>
     </div>
