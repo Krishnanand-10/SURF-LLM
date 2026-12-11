@@ -29,7 +29,7 @@ training:
   forget_loss_type: "refusal"  # Aligns sensitive queries to safe refusal token completions
 
 data:
-  forget_data_path: "data/sample_forget.jsonl"
+  forget_data_path: "data/gemma_forget.jsonl"
   retain_data_path: "data/sample_retain.jsonl"
   max_seq_length: 128
 
