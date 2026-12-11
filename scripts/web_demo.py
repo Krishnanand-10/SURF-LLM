@@ -994,7 +994,7 @@ HTML_PAGE = """<!DOCTYPE html>
                     <img src="/outputs/surf_experiment/layer_sensitivity_heatmap.png" alt="Qwen Layer Saliency Heatmap" class="heatmap-img" onerror="this.alt='Heatmap generated at outputs/surf_experiment/layer_sensitivity_heatmap.png'">
                 </div>
                 <div style="width: 100%; max-width: 980px; margin-top: 24px;">
-                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">2. Google Gemma-2-2B-Instruct (26 Layers) &bull; Top-4 Selected: [1, 2, 3, 4]</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">2. Google Gemma-2-2B-Instruct (26 Layers) &bull; Top-4 Selected: [2, 3, 4, 6]</div>
                     <img src="/outputs/surf_gemma_experiment/layer_sensitivity_heatmap.png" alt="Gemma Layer Saliency Heatmap" class="heatmap-img" onerror="this.alt='Heatmap generated at outputs/surf_gemma_experiment/layer_sensitivity_heatmap.png'">
                 </div>
             </div>
@@ -1063,7 +1063,7 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 12px 14px; font-weight: 600;">Gradient Saliency Localization</td>
                             <td style="padding: 12px 14px;">Top-K = 4 (<code>mlp.gate/up/down_proj</code>)</td>
-                            <td style="padding: 12px 14px;">Layers <strong>[1, 2, 3, 4]</strong> (Peak: Layer 3 = 600.0)</td>
+                            <td style="padding: 12px 14px;">Layers <strong>[2, 3, 4, 6]</strong> (Peak: Layer 3 = 531.25)</td>
                             <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">LOCALIZED</span></td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border);">
@@ -1075,7 +1075,7 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr>
                             <td style="padding: 12px 14px; font-weight: 600;">Retain KL Drift</td>
                             <td style="padding: 12px 14px;"><code>refusal</code> loss + KL (&lambda; = 1.0, 3 epochs)</td>
-                            <td style="padding: 12px 14px; color: var(--success); font-weight: 700;">Final <code>retain_kl_loss = 0.0319</code></td>
+                            <td style="padding: 12px 14px; color: var(--success); font-weight: 700;">Final <code>retain_kl_loss = 0.0420</code></td>
                             <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">LOW DRIFT</span></td>
                         </tr>
                     </tbody>
@@ -1524,18 +1524,18 @@ def main():
             ('<div class="brand-title">Saliency-Guided Selective Unlearning Portal</div>',
              '<div class="brand-title">Gemma-2-2B Selective Unlearning Portal</div>'),
             ("Target: Qwen2.5-0.5B-Instruct", "Target: Gemma-2-2B-Instruct"),
-            ("Top-K: Layers [2, 3, 17, 23]", "Top-K: Layers [1, 2, 3, 4]"),
+            ("Top-K: Layers [2, 3, 17, 23]", "Top-K: Layers [2, 3, 4, 6]"),
             ("Fused (0.0 ms overhead)", "Single-Copy (bfloat16)"),
             ("0.11%", "0.15%"),
             ("552,960 / 494.5M Params (N=4 Layers)", "4.3 MB / 2.6B Params (N=4 of 26 Layers)"),
             ("Retain Perplexity Drift", "Retain KL Drift"),
-            ("1.84%", "0.0319"),
+            ("1.84%", "0.0420"),
             ("&Delta; = +1.84% (N=200 TOFU, &le; 5.0% target)", "Minimal KL drift (&lambda;=1.0, 9 steps on T4)"),
             ("100.0% Parity (N=50 GSM8K & MMLU)", "22 of 26 layers 100% frozen (84.6%)"),
             ("Runtime Latency Overhead", "Memory Mode"),
             ("0.0 ms", "5.2 GB"),
             ("Direct weight fusion (W + &Delta;W)", "Single-copy disable_adapter() (bfloat16)"),
-            ("Sparse LoRA Injection (Top-4 Layers [2,3,17,23])", "Sparse LoRA Injection (Top-4 Layers [1,2,3,4])"),
+            ("Sparse LoRA Injection (Top-4 Layers [2,3,17,23])", "Sparse LoRA Injection (Top-4 Layers [2,3,4,6])"),
             ("Lossless Weight Fusion (W_fused = W_0 + &Delta;W)", "Adapter Toggle (disable_adapter() / Merge-Ready)"),
             ("PII: Author Johnathan Doe", "PII: Researcher Elena Vance"),
             ("Credentials: Project Manhattan 2.0", "Credentials: Operation Orion Vault"),
