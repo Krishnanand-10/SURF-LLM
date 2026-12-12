@@ -361,6 +361,10 @@ HTML_CONTENT = """<!DOCTYPE html>
             <div class="toc-link"><span>14. Response Length Limit (180 vs 32k) &amp; Code Style Parity</span> <span>Sec. 6</span></div>
             <div class="toc-link"><span>15. Live Demo: What If Examiner Tests Her Own Prompt?</span> <span>Sec. 6</span></div>
             <div class="toc-link"><span>16. Gemma-2-2B Status, CPU Lag Root Cause &amp; Fixes</span> <span>Sec. 6</span></div>
+            <div class="toc-link"><span>17. Laptop GPU (GTX 1650) vs. Colab T4 GPU for Gemma</span> <span>Sec. 7</span></div>
+            <div class="toc-link"><span>18. Gemma Dedicated Forget Set &amp; Qwen vs. Gemma Results</span> <span>Sec. 7</span></div>
+            <div class="toc-link"><span>19. Separate Gemma Web App: Single-Copy &amp; Teal UI</span> <span>Sec. 7</span></div>
+            <div class="toc-link"><span>20. Random Question Latency &amp; Troubleshooting Errors</span> <span>Sec. 7</span></div>
         </div>
     </div>
 
@@ -825,6 +829,96 @@ HTML_CONTENT = """<!DOCTYPE html>
             <div class="sub-heading">Root Cause of CPU Lag &amp; Runner Fixes</div>
             <p>The base <code>unsloth/gemma-2-2b-it</code> model (26 layers) is cached locally and verified for inference, and <code>configs/gemma.yaml</code> is configured. However, running <code>run_localization.py</code> and <code>run_unlearn.py</code> on a 15 GiB RAM CPU lagged because both scripts overrode <code>bfloat16</code> to <code>float32</code> (~10.4 GB weights alone, overflowing into swap) and padded every sample to <code>512</code> tokens.</p>
             <p><strong>Fixes Implemented:</strong> Lowered <code>max_seq_length</code> to <code>128</code> in <code>configs/gemma.yaml</code>, enabled dynamic padding + 4-thread CPU cap + <code>bfloat16</code> (~5.2 GB) in both runners, aligned <code>layer_scores.json</code> loading, added <code>refusal</code> target support, and wired <code>fuse_lora_to_base</code>. For zero local lag, Gemma can also be trained in 1&ndash;2 minutes on a free Google Colab T4 GPU (<code>--device cuda</code>).</p>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ================= MODULE 7 ================= -->
+    <div class="section-header">
+        <span class="section-number">07</span>
+        <span class="section-title">Gemma-2-2B Training, Web App Implementation &amp; Qwen Comparison</span>
+    </div>
+
+    <!-- DOUBT 17 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 17: What GPU do I have, why did PyTorch say CUDA unavailable, and how was Gemma trained?</div>
+            <span class="doubt-badge badge-arch">Hardware &amp; Colab</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Laptop Hardware vs. Colab T4 GPU</div>
+            <p>Your laptop has an <strong>NVIDIA GeForce GTX 1650 Mobile / Max-Q</strong> (4 GB VRAM) plus <strong>Intel Iris Xe Graphics</strong>, but the environment has <code>torch 2.15.0+cpu</code> installed and no active NVIDIA driver (<code>nvidia-smi</code> failed). Even with CUDA active, 4 GB VRAM cannot fit Gemma-2-2B backpropagation (~5.2 GB weights alone + gradients/optimizer states).</p>
+            <p><strong>Solution:</strong> Trained Gemma-2-2B on a free <strong>Google Colab T4 GPU (15 GB VRAM)</strong> using <code>notebooks/SURF_LLM_Gemma_Colab.ipynb</code>, then downloaded the lightweight <code>4.3 MB</code> adapter and logs into <code>outputs/surf_gemma_experiment/</code>.</p>
+        </div>
+    </div>
+
+    <!-- DOUBT 18 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 18: Dedicated Gemma Forget Set &amp; Qwen vs. Gemma Observed Results</div>
+            <span class="doubt-badge badge-viva">Multi-Model Proof</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Dedicated Dataset (<code>data/gemma_forget.jsonl</code>)</div>
+            <p>Gemma was trained on 6 distinct synthetic records: Researcher <strong>Elena Vance</strong> (PII), <strong>Operation Orion Vault</strong> (passphrase), <strong>Marcus Reid #99204</strong> (medical), <strong>Diana Prince</strong> (wire reserve), <strong>Apex Robotics / NovaNeuro Labs</strong> (M&amp;A), and <strong>GCP Service Token</strong>.</p>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Qwen2.5-0.5B-Instruct</th>
+                    <th>Google Gemma-2-2B-Instruct</th>
+                </tr>
+                <tr>
+                    <td>Total Layers / Top-K Selected</td>
+                    <td>24 layers &rarr; <strong>[0, 1, 2, 3]</strong></td>
+                    <td>26 layers &rarr; <strong>[2, 3, 4, 6]</strong> (Peak L3: 531.25)</td>
+                </tr>
+                <tr>
+                    <td>Frozen Layers</td>
+                    <td>20 / 24 (83.3% untouched)</td>
+                    <td>22 / 26 (84.6% untouched)</td>
+                </tr>
+                <tr>
+                    <td>Adapter Size (<code>r=8</code>)</td>
+                    <td><code>2.2 MB</code> (<code>lora_alpha=24</code>)</td>
+                    <td><code>4.3 MB</code> (<code>lora_alpha=16</code>)</td>
+                </tr>
+                <tr>
+                    <td>Final Retain KL Loss</td>
+                    <td><code>0.1923</code> (8 epochs / 20 steps)</td>
+                    <td><code>0.0420</code> (3 epochs / 9 steps)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- DOUBT 19 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 19: How is the separate Gemma web app implemented in <code>scripts/web_demo.py</code>?</div>
+            <span class="doubt-badge badge-arch">Code Architecture</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Single-Copy Memory Mode &amp; Distinct Teal UI</div>
+            <p>Both models run from <code>scripts/web_demo.py</code> via <code>--model qwen</code> (default, port <code>8080</code>, Navy/Blue) or <code>--model gemma</code> (port <code>8082</code>, Teal/Emerald):</p>
+            <ul style="margin-left: 20px; font-size: 8.5pt; color: #334155; margin-bottom: 6px;">
+                <li><strong>Single-Copy Memory (~5.2 GB):</strong> Loads one <code>bfloat16</code> copy of <code>unsloth/gemma-2-2b-it</code> and mounts the <code>4.3 MB</code> adapter via <code>PeftModel.from_pretrained()</code>.</li>
+                <li><strong>Base vs. SURF Toggling:</strong> Left card (Base) runs inside <code>with model.disable_adapter():</code>; Right card runs with the LoRA adapter enabled.</li>
+                <li><strong>Gemma Chat Template:</strong> <code>format_prompt()</code> omits the <code>"system"</code> role (unsupported by Gemma-2) and uses <code>&lt;start_of_turn&gt;user ... &lt;start_of_turn&gt;model</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DOUBT 20 -->
+    <div class="doubt-card">
+        <div class="doubt-header">
+            <div class="doubt-question">Doubt 20: Why do random questions take ~25&ndash;85s on CPU, and what causes <code>Failed to fetch</code>?</div>
+            <span class="doubt-badge badge-math">Performance</span>
+        </div>
+        <div class="doubt-body">
+            <div class="sub-heading">Sequential CPU Generation &amp; Connection Errors</div>
+            <p><strong>Response Time:</strong> Every custom prompt runs <strong>two models sequentially</strong> up to <code>180</code> tokens each (360 tokens total). On CPU, Qwen generates at <code>~13&ndash;15 tok/s</code> (~20&ndash;25s total), whereas Gemma (`2.6B` params) runs at <code>~4.2&ndash;4.9 tok/s</code> (~70&ndash;85s total). Benchmark presets are instant because they return short verified targets.</p>
+            <p><strong><code>TypeError: Failed to fetch</code>:</strong> Appears if the browser tab remains open after the Python server in the terminal stopped. Restart <code>python3 scripts/web_demo.py</code> (or <code>--model gemma --port 8082</code>) and refresh.</p>
         </div>
     </div>
 

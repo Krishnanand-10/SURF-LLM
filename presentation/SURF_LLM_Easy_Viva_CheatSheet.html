@@ -420,5 +420,84 @@
         </div>
     </div>
 
+    <div class="page-break"></div>
+
+    <!-- ================= PAGE 5 ================= -->
+    <div style="font-size: 8.5pt; font-weight:700; color:#1e3a8a; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin-bottom:10px;">
+        SURF-LLM: Technical Doubts &amp; Viva Defense &bull; Page 5
+    </div>
+
+    <!-- CARD 15 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">15</span><span class="q-title">What GPU do I have, and how did we train Gemma?</span></div>
+            <span class="tag tag-purple">Hardware &amp; Colab</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Your laptop has an <strong>NVIDIA GTX 1650 Mobile (4 GB VRAM)</strong> + Intel Iris Xe, but Python had CPU-only PyTorch installed. Even with CUDA, 4 GB VRAM is too small to train a 2.6B model like Gemma-2-2B. So we ran Gemma training on a free <strong>Google Colab T4 GPU (15 GB VRAM)</strong> and downloaded the tiny <code>4.3 MB</code> LoRA adapter back to your laptop.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;We trained Gemma-2-2B's 4.3 MB Sparse LoRA adapter on a Colab T4 GPU, then brought the lightweight adapter locally for inference.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 16 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">16</span><span class="q-title">How do Qwen and Gemma results compare?</span></div>
+            <span class="tag tag-green">Multi-Model</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Gemma uses its own 6-secret dataset (<code>data/gemma_forget.jsonl</code>: Elena Vance, Operation Orion, etc.). In Qwen (24 layers), Top-4 sensitive layers were <code>[0, 1, 2, 3]</code> (`2.2 MB`, KL drift `0.1923`). In Gemma (26 layers), Top-4 were <strong><code>[2, 3, 4, 6]</code></strong> (`4.3 MB`, KL drift <strong><code>0.0420</code></strong>, 84.6% layers frozen). Both prove early MLP layers store memorized facts!
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Across both Alibaba's Qwen and Google's Gemma, gradient localization consistently pinpointed early MLP layers while achieving even lower KL drift (0.0420) on Gemma-2-2B.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 17 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">17</span><span class="q-title">How does the separate Gemma Web App work without doubling RAM?</span></div>
+            <span class="tag tag-blue">Web Demo</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Run <code>python3 scripts/web_demo.py --model gemma --port 8082</code> for a distinct Teal/Emerald Gemma UI. Instead of loading two `5.2 GB` models, it loads <strong>one</strong> `bfloat16` Gemma base model and uses <code>disable_adapter()</code> for the Left Card (Base) and enables the <code>4.3 MB</code> LoRA adapter for the Right Card (SURF).
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;In Gemma mode, our web server uses single-copy memory sharing with PEFT's disable_adapter() toggle, serving both Base and SURF-LLM inside 5.2 GB of RAM.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD 18 -->
+    <div class="card">
+        <div class="card-head">
+            <div><span class="num">18</span><span class="q-title">Why are random questions slow on CPU, and what is <code>Failed to fetch</code>?</span></div>
+            <span class="tag tag-amber">Troubleshooting</span>
+        </div>
+        <div class="card-body">
+            <div class="section-label">Plain English Explanation:</div>
+            <div class="plain-box">
+                Random questions generate up to 180 tokens on <strong>both</strong> models back-to-back (`~20–25s` on Qwen at 14 tok/s; `~70–85s` on Gemma at 4.5 tok/s on CPU). If you see <code>Error contacting backend: TypeError: Failed to fetch</code>, the Python server stopped—just restart <code>python3 scripts/web_demo.py</code> and refresh the page.
+            </div>
+            <div class="say-box">
+                <div class="say-label">&#128483; WHAT TO SAY TO EXAMINER:</div>
+                <div class="say-text">&ldquo;Custom prompts run full sequential CPU inference on both models; for snappy live Q&amp;A we default to Qwen2.5-0.5B (~14 tok/s) and keep Gemma ready on port 8082.&rdquo;</div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
