@@ -1,0 +1,39 @@
+# SURF-LLM Large-Dataset Configuration (TOFU Benchmark on Google Colab T4 GPU)
+# Swap name_or_path to "unsloth/gemma-2-2b-it" (with batch_size: 1, gradient_accumulation_steps: 4)
+# if you want to run TOFU on Gemma-2-2B instead of Qwen2.5-0.5B-Instruct.
+
+model:
+  name_or_path: "Qwen/Qwen2.5-0.5B-Instruct"
+  device: "cuda"
+  torch_dtype: "float16"
+  load_in_4bit: false
+
+localization:
+  method: "gradient_saliency"
+  top_k_layers: 6              # Slightly wider Top-K for 200-400+ forget samples
+  target_modules: ["mlp.down_proj", "mlp.up_proj", "mlp.gate_proj"]
+
+lora:
+  r: 16                        # Higher rank for larger forget capacity
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  batch_size: 4                # Use batch_size: 1 & grad_accum: 4 for Gemma-2-2B on T4
+  gradient_accumulation_steps: 2
+  learning_rate: 3.0e-4
+  num_epochs: 3
+  kl_weight: 1.5
+  max_grad_norm: 1.0
+  forget_loss_type: "refusal"
+
+data:
+  forget_data_path: "data/tofu_forget.jsonl"
+  retain_data_path: "data/tofu_retain.jsonl"
+  max_seq_length: 192
+
+output:
+  output_dir: "./outputs/surf_tofu_experiment"
+  save_fused_model: true
