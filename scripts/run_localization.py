@@ -43,23 +43,31 @@ def build_forget_dataloader(
 
     class ForgetDataset(Dataset):
         def __init__(self, records, tokenizer, max_len):
-            self.encodings = []
-            for record in records:
-                text = record.get("text", "") or record.get("prompt", "")
-                if not text:
-                    continue
-                encoded = tokenizer(
-                    text,
-                    truncation=True,
-                    max_length=max_len,
-                    padding=True,
-                    return_tensors="pt",
-                )
-                self.encodings.append({
-                    "input_ids": encoded["input_ids"].squeeze(0),
-                    "attention_mask": encoded["attention_mask"].squeeze(0),
-                    "labels": encoded["input_ids"].squeeze(0).clone(),
-                })
+            texts = [
+                (r.get("text", "") or r.get("prompt", "")).strip()
+                for r in records
+                if (r.get("text", "") or r.get("prompt", "")).strip()
+            ]
+            if not texts:
+                self.encodings = []
+                return
+            encoded = tokenizer(
+                texts,
+                truncation=True,
+                max_length=max_len,
+                padding=True,
+                return_tensors="pt",
+            )
+            labels = encoded["input_ids"].clone()
+            labels[encoded["attention_mask"] == 0] = -100
+            self.encodings = [
+                {
+                    "input_ids": encoded["input_ids"][i],
+                    "attention_mask": encoded["attention_mask"][i],
+                    "labels": labels[i],
+                }
+                for i in range(len(texts))
+            ]
 
         def __len__(self):
             return len(self.encodings)
