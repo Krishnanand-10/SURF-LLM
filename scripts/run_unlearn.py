@@ -114,6 +114,7 @@ def main():
     parser.add_argument("--batch_size", type=int, default=None, help="Training batch size")
     parser.add_argument("--device", type=str, default=None, help="Execution device (cuda or cpu)")
     parser.add_argument("--output_dir", type=str, default=None, help="Output directory")
+    parser.add_argument("--model_name_or_path", type=str, default=None, help="Override base model path or HF ID")
 
     args = parser.parse_args()
 
@@ -146,7 +147,7 @@ def main():
     max_grad_norm = float(train_cfg.get("max_grad_norm", 1.0))
     output_dir = args.output_dir or output_cfg.get("output_dir", "./outputs/surf_experiment")
 
-    model_name = model_cfg.get("name_or_path", "Qwen/Qwen2.5-0.5B")
+    model_name = args.model_name_or_path or model_cfg.get("name_or_path", "Qwen/Qwen2.5-0.5B")
     print(f"[SURF-LLM] Loading tokenizer and model: {model_name} on {device}")
 
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
