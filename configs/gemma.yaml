@@ -20,11 +20,11 @@ lora:
   task_type: "CAUSAL_LM"
 
 training:
-  batch_size: 1
-  gradient_accumulation_steps: 4
+  batch_size: 2
+  gradient_accumulation_steps: 2
   learning_rate: 3.0e-4
-  num_epochs: 3
-  kl_weight: 1.0               # Lambda: weighting of retain KL divergence preservation
+  num_epochs: 5
+  kl_weight: 0.5               # Lambda: weighting of retain KL divergence preservation
   max_grad_norm: 1.0
   forget_loss_type: "refusal"  # Aligns sensitive queries to safe refusal token completions
 
