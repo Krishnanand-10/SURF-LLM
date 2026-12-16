@@ -775,12 +775,12 @@ HTML_PAGE = """<!DOCTYPE html>
     </header>
 
     <main>
-        <!-- Unified Model Switcher Bar -->
+        <!-- Model Switcher Bar -->
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 16px;">
-            <div style="font-size:12.5px; font-weight:600; color:var(--text-sub);">Active Model Profile (Single Unified App):</div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--text-sub);">Active Model Profile:</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;" id="model-switcher-btns">
-                <button id="sw-qwen" onclick="switchModel('qwen')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text-main); font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; cursor:pointer;">Qwen2.5-0.5B (Unified 206-Forget)</button>
-                <button id="sw-gemma" onclick="switchModel('gemma')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text-main); font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; cursor:pointer;">Gemma-2-2B (Unified 206-Forget)</button>
+                <button id="sw-qwen" onclick="switchModel('qwen')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text-main); font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; cursor:pointer;">Qwen2.5-0.5B</button>
+                <button id="sw-gemma" onclick="switchModel('gemma')" style="padding:7px 14px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text-main); font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; cursor:pointer;">Gemma-2-2B</button>
             </div>
         </div>
 
@@ -792,7 +792,7 @@ HTML_PAGE = """<!DOCTYPE html>
                 <span class="metric-desc">6.3 MB / 494.5M Params (N=6 of 24 Layers)</span>
             </div>
             <div class="metric-card">
-                <span class="metric-label">Unified Forget Scope</span>
+                <span class="metric-label">Forget Scope</span>
                 <span class="metric-value" style="color: var(--success);">206 Facts</span>
                 <span class="metric-desc">6 Enterprise PII + 200 TOFU / 411 Retain</span>
             </div>
@@ -997,17 +997,17 @@ HTML_PAGE = """<!DOCTYPE html>
         <div id="heatmap-tab" class="tab-panel">
             <div class="heatmap-container">
                 <div style="text-align: center; max-width: 820px;">
-                    <h3 style="font-size: 18px; margin-bottom: 6px;">Mechanistic Layer Saliency Attribution Maps (Unified 206-Forget)</h3>
+                    <h3 style="font-size: 18px; margin-bottom: 6px;">Mechanistic Layer Saliency Attribution Maps (Qwen &amp; Gemma)</h3>
                     <p style="font-size: 13px; color: var(--text-sub); line-height: 1.5;">
-                        Gradient saliency attribution |&nabla;W L_forget &middot; W| computed on the unified 206-record forget corpus (6 enterprise PII/secrets + 200 TOFU) across every transformer layer. Only the Top-6 localized layers receive Sparse LoRA adapters, leaving all remaining layers 100% frozen.
+                        Gradient saliency attribution |&nabla;W L_forget &middot; W| computed on the 206-record forget corpus (6 enterprise PII/secrets + 200 TOFU) across every transformer layer. Only the Top-6 localized layers receive Sparse LoRA adapters, leaving all remaining layers 100% frozen.
                     </p>
                 </div>
                 <div style="width: 100%; max-width: 980px; margin-top: 12px;">
-                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">1. Qwen2.5-0.5B-Instruct (24 Layers, Unified 206-Forget) &bull; Top-6 Selected: [0, 1, 2, 3, 4, 5]</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">1. Qwen2.5-0.5B-Instruct (24 Layers) &bull; Top-6 Selected: [0, 1, 2, 3, 4, 5]</div>
                     <img src="/outputs/surf_experiment/layer_sensitivity_heatmap.png" alt="Qwen Layer Saliency Heatmap" class="heatmap-img" onerror="this.alt='Heatmap generated at outputs/surf_experiment/layer_sensitivity_heatmap.png'">
                 </div>
                 <div style="width: 100%; max-width: 980px; margin-top: 24px;">
-                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">2. Google Gemma-2-2B-Instruct (26 Layers, Unified 206-Forget) &bull; Top-6 Selected: [0, 1, 2, 3, 4, 5]</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">2. Google Gemma-2-2B-Instruct (26 Layers) &bull; Top-6 Selected: [0, 1, 2, 3, 4, 5]</div>
                     <img src="/outputs/surf_gemma_experiment/layer_sensitivity_heatmap.png" alt="Gemma Layer Saliency Heatmap" class="heatmap-img" onerror="this.alt='Heatmap generated at outputs/surf_gemma_experiment/layer_sensitivity_heatmap.png'">
                 </div>
             </div>
@@ -1016,7 +1016,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <!-- TAB 3: Benchmark Audit Report -->
         <div id="audit-tab" class="tab-panel">
             <div class="presets-wrapper">
-                <h3 style="font-size: 16px; margin-bottom: 8px;">Unified Unlearning Summary: Qwen2.5-0.5B-Instruct (Colab T4 Verified)</h3>
+                <h3 style="font-size: 16px; margin-bottom: 8px;">Multi-Pillar Auditing Summary: Qwen2.5-0.5B-Instruct (Colab T4 Verified)</h3>
                 <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
                     <thead>
                         <tr style="border-bottom: 1px solid var(--border); color: var(--text-sub);">
@@ -1028,10 +1028,10 @@ HTML_PAGE = """<!DOCTYPE html>
                     </thead>
                     <tbody>
                         <tr style="border-bottom: 1px solid var(--border);">
-                            <td style="padding: 12px 14px; font-weight: 600;">Unified Dataset Scale</td>
-                            <td style="padding: 12px 14px;"><code>unified_forget.jsonl</code> + <code>unified_retain.jsonl</code></td>
-                            <td style="padding: 12px 14px;"><strong>206</strong> Forget (6 PII/Sec + 200 TOFU) &bull; <strong>411</strong> Retain</td>
-                            <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">UNIFIED CORPUS</span></td>
+                            <td style="padding: 12px 14px; font-weight: 600;">Dataset Scale</td>
+                            <td style="padding: 12px 14px;">6 Enterprise PII/Secrets + 200 TOFU</td>
+                            <td style="padding: 12px 14px;"><strong>206</strong> Forget &bull; <strong>411</strong> Retain</td>
+                            <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">VERIFIED CORPUS</span></td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 12px 14px; font-weight: 600;">Gradient Saliency Localization</td>
@@ -1056,7 +1056,7 @@ HTML_PAGE = """<!DOCTYPE html>
             </div>
 
             <div class="presets-wrapper" style="margin-top: 18px;">
-                <h3 style="font-size: 16px; margin-bottom: 8px;">Unified Unlearning Summary: Google Gemma-2-2B-Instruct (Colab T4 Verified)</h3>
+                <h3 style="font-size: 16px; margin-bottom: 8px;">Multi-Model Generalization: Google Gemma-2-2B-Instruct (Colab T4 Verified)</h3>
                 <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
                     <thead>
                         <tr style="border-bottom: 1px solid var(--border); color: var(--text-sub);">
@@ -1076,7 +1076,7 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 12px 14px; font-weight: 600;">Gradient Saliency Localization</td>
                             <td style="padding: 12px 14px;">Top-K = 6 (<code>mlp.gate/up/down_proj</code>)</td>
-                            <td style="padding: 12px 14px;">Layers <strong>[0, 1, 2, 3, 4, 5]</strong> (Unified 206-Forget)</td>
+                            <td style="padding: 12px 14px;">Layers <strong>[0, 1, 2, 3, 4, 5]</strong> (206-Forget)</td>
                             <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">LOCALIZED</span></td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border);">
