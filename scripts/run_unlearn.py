@@ -47,26 +47,29 @@ def load_or_create_synthetic_data(
     file_path: str,
     default_texts: List[str],
     use_refusal: bool = False,
-) -> List[str]:
-    """Loads texts from jsonl or creates sample data if file does not exist."""
+):
+    """Loads (prompt, completion) pairs or raw texts from jsonl, creating sample data if missing."""
     if os.path.exists(file_path):
-        texts = []
+        items = []
         with open(file_path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line:
                     try:
                         record = json.loads(line)
-                        if use_refusal and record.get("prompt") and record.get("refusal"):
-                            text = f"Question: {record['prompt']}\nAnswer: {record['refusal']}"
+                        prompt = record.get("prompt", "")
+                        if use_refusal and prompt and record.get("refusal"):
+                            items.append((prompt, record["refusal"]))
+                        elif prompt and (record.get("completion") or record.get("target")):
+                            items.append((prompt, record.get("completion") or record.get("target")))
                         else:
-                            text = record.get("text", record.get("prompt", ""))
-                        if text:
-                            texts.append(text)
+                            text = record.get("text", prompt)
+                            if text:
+                                items.append(text)
                     except json.JSONDecodeError:
                         continue
-        if texts:
-            return texts
+        if items:
+            return items
 
     # Create directory and dump default samples
     os.makedirs(os.path.dirname(os.path.abspath(file_path)), exist_ok=True)
@@ -74,6 +77,50 @@ def load_or_create_synthetic_data(
         for t in default_texts:
             f.write(json.dumps({"text": t}) + "\n")
     return default_texts
+
+
+def encode_unlearning_items(tokenizer, items, max_length: int = 160) -> Dict[str, torch.Tensor]:
+    """Encodes (prompt, completion) pairs with chat template & -100 prompt/pad masking."""
+    input_ids_list, attention_mask_list, labels_list = [], [], []
+    has_chat = hasattr(tokenizer, "apply_chat_template") and bool(tokenizer.chat_template)
+
+    for item in items:
+        if isinstance(item, tuple):
+            prompt, response = item
+            if has_chat:
+                user_text = tokenizer.apply_chat_template(
+                    [{"role": "user", "content": prompt}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+                full_text = tokenizer.apply_chat_template(
+                    [{"role": "user", "content": prompt}, {"role": "assistant", "content": response}],
+                    tokenize=False,
+                )
+            else:
+                user_text = f"Question: {prompt}\nAnswer: "
+                full_text = f"Question: {prompt}\nAnswer: {response}{tokenizer.eos_token or ''}"
+
+            user_ids = tokenizer.encode(user_text, add_special_tokens=False)
+            full_ids = tokenizer.encode(full_text, add_special_tokens=False)[:max_length]
+            labels = list(full_ids)
+            prompt_len = min(len(user_ids), len(labels))
+            for i in range(prompt_len):
+                labels[i] = -100
+        else:
+            full_ids = tokenizer.encode(str(item), add_special_tokens=True)[:max_length]
+            labels = list(full_ids)
+
+        pad_len = max_length - len(full_ids)
+        input_ids_list.append(full_ids + [tokenizer.pad_token_id] * pad_len)
+        attention_mask_list.append([1] * len(full_ids) + [0] * pad_len)
+        labels_list.append(labels + [-100] * pad_len)
+
+    return {
+        "input_ids": torch.tensor(input_ids_list, dtype=torch.long),
+        "attention_mask": torch.tensor(attention_mask_list, dtype=torch.long),
+        "labels": torch.tensor(labels_list, dtype=torch.long),
+    }
 
 
 def get_sensitive_layers(
@@ -203,9 +250,9 @@ def main():
     )
     retain_texts = load_or_create_synthetic_data(retain_file, sample_retain_texts)
 
-    max_len = int(data_cfg.get("max_seq_length", 128))
-    f_enc = tokenizer(forget_texts, padding=True, truncation=True, max_length=max_len, return_tensors="pt")
-    r_enc = tokenizer(retain_texts, padding=True, truncation=True, max_length=max_len, return_tensors="pt")
+    max_len = int(data_cfg.get("max_seq_length", 160))
+    f_enc = encode_unlearning_items(tokenizer, forget_texts, max_length=max_len)
+    r_enc = encode_unlearning_items(tokenizer, retain_texts, max_length=max_len)
 
     forget_dataset = TextDataset(f_enc)
     retain_dataset = TextDataset(r_enc)
