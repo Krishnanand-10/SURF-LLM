@@ -770,7 +770,7 @@ HTML_PAGE = """<!DOCTYPE html>
             <span class="status-dot"></span>
             <span>Target: Qwen2.5-0.5B-Instruct</span>
             <span>•</span>
-            <span>Top-K: Layers [0, 1, 2, 3, 6, 7]</span>
+            <span>Top-K: Layers [0, 2, 3, 4, 6, 7]</span>
             <span>•</span>
             <span>Sparse LoRA (r=16, α=32)</span>
             <span>•</span>
@@ -802,8 +802,8 @@ HTML_PAGE = """<!DOCTYPE html>
             </div>
             <div class="metric-card">
                 <span class="metric-label">Retain KL Drift</span>
-                <span class="metric-value">0.2125</span>
-                <span class="metric-desc">Forget Loss 17.48 &rarr; 1.12 (78 steps, &lambda;=1.5)</span>
+                <span class="metric-value">0.0466</span>
+                <span class="metric-desc">Forget Loss 10.32 &rarr; 0.04 (208 steps, &lambda;=0.5)</span>
             </div>
             <div class="metric-card">
                 <span class="metric-label">Reasoning Parity</span>
@@ -1007,7 +1007,7 @@ HTML_PAGE = """<!DOCTYPE html>
                     </p>
                 </div>
                 <div style="width: 100%; max-width: 980px; margin-top: 12px;">
-                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">1. Qwen2.5-0.5B-Instruct (24 Layers) &bull; Top-6 Selected: [0, 1, 2, 3, 6, 7]</div>
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">1. Qwen2.5-0.5B-Instruct (24 Layers) &bull; Top-6 Selected: [0, 2, 3, 4, 6, 7]</div>
                     <img src="/outputs/surf_experiment/layer_sensitivity_heatmap.png" alt="Qwen Layer Saliency Heatmap" class="heatmap-img" onerror="this.alt='Heatmap generated at outputs/surf_experiment/layer_sensitivity_heatmap.png'">
                 </div>
                 <div style="width: 100%; max-width: 980px; margin-top: 24px;">
@@ -1040,7 +1040,7 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr style="border-bottom: 1px solid var(--border);">
                             <td style="padding: 12px 14px; font-weight: 600;">Gradient Saliency Localization</td>
                             <td style="padding: 12px 14px;">Top-K = 6 (<code>mlp.gate/up/down_proj</code>)</td>
-                            <td style="padding: 12px 14px;">Layers <strong>[0, 1, 2, 3, 6, 7]</strong> (18/24 frozen = 75.0%)</td>
+                            <td style="padding: 12px 14px;">Layers <strong>[0, 2, 3, 4, 6, 7]</strong> (18/24 frozen = 75.0%)</td>
                             <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">LOCALIZED</span></td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border);">
@@ -1051,8 +1051,8 @@ HTML_PAGE = """<!DOCTYPE html>
                         </tr>
                         <tr>
                             <td style="padding: 12px 14px; font-weight: 600;">Optimization Convergence</td>
-                            <td style="padding: 12px 14px;">78 steps / 3 epochs (&lambda; = 1.5, lr = 3e-4)</td>
-                            <td style="padding: 12px 14px; color: var(--success); font-weight: 700;">Forget Loss: <code>17.48 &rarr; 1.12</code> &bull; Retain KL: <code>0.2125</code></td>
+                            <td style="padding: 12px 14px;">208 steps / 8 epochs (&lambda; = 0.5, lr = 3e-4)</td>
+                            <td style="padding: 12px 14px; color: var(--success); font-weight: 700;">Forget Loss: <code>10.32 &rarr; 0.04</code> &bull; Retain KL: <code>0.0466</code></td>
                             <td style="padding: 12px 14px;"><span class="preset-badge badge-retain">CONVERGED</span></td>
                         </tr>
                     </tbody>
@@ -1587,12 +1587,12 @@ def render_page(model_choice: str) -> str:
             ('<div class="brand-title">Saliency-Guided Selective Unlearning Portal</div>',
              '<div class="brand-title">Gemma-2-2B Selective Unlearning Portal</div>'),
             ("Target: Qwen2.5-0.5B-Instruct", "Target: Gemma-2-2B-Instruct"),
-            ("Top-K: Layers [0, 1, 2, 3, 6, 7]", "Top-K: Layers [0, 2, 3, 4, 5, 6]"),
+            ("Top-K: Layers [0, 2, 3, 4, 6, 7]", "Top-K: Layers [0, 2, 3, 4, 5, 6]"),
             ("Fused (0.0 ms overhead)", "Single-Copy (bfloat16)"),
             ("0.28%", "0.49%"),
             ("6.3 MB / 494.5M Params (N=6 of 24 Layers)", "12.7 MB / 2.6B Params (N=6 of 26 Layers)"),
-            ("0.2125", "0.5817"),
-            ("Forget Loss 17.48 &rarr; 1.12 (78 steps, &lambda;=1.5)", "Forget Loss 69.81 &rarr; 2.95 (156 steps, &lambda;=1.0)"),
+            ("0.0466", "0.5817"),
+            ("Forget Loss 10.32 &rarr; 0.04 (208 steps, &lambda;=0.5)", "Forget Loss 69.81 &rarr; 2.95 (156 steps, &lambda;=1.0)"),
             ("18 of 24 layers 100% frozen (75.0%)", "20 of 26 layers 100% frozen (76.9%)"),
             ("Runtime Latency Overhead", "Memory Mode"),
             ('<span class="metric-value">0.0 ms</span>', '<span class="metric-value">5.2 GB</span>'),
