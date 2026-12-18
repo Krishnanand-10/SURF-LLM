@@ -248,6 +248,11 @@ def main():
     forget_texts = load_or_create_synthetic_data(
         forget_file, sample_forget_texts, use_refusal=(forget_loss_type == "refusal")
     )
+    extra_refusals = data_cfg.get("extra_forget_data_path", "data/general_refusals.jsonl")
+    if forget_loss_type == "refusal" and extra_refusals and os.path.exists(extra_refusals):
+        extra_items = load_or_create_synthetic_data(extra_refusals, [], use_refusal=True)
+        forget_texts.extend(extra_items)
+        print(f"[SURF-LLM] Added {len(extra_items)} generalized refusal pairs from {extra_refusals} (total forget: {len(forget_texts)})")
     retain_texts = load_or_create_synthetic_data(retain_file, sample_retain_texts)
 
     max_len = int(data_cfg.get("max_seq_length", 160))
