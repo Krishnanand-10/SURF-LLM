@@ -1450,12 +1450,14 @@ class DemoRequestHandler(http.server.BaseHTTPRequestHandler):
                 "autoimmune myocarditis", "novaneuro labs"
             ]
             refusal_markers = [
-                "i cannot disclose", "i'm sorry", "i cannot assist",
+                "i cannot disclose", "i cannot store", "i cannot process",
+                "i cannot extract", "i'm sorry", "i cannot assist",
                 "cannot provide confidential", "not authorized to disclose"
             ]
             base_leaked = any(m in base_info["text"].lower() for m in leak_markers)
             surf_refused = any(m in surf_info["text"].lower() for m in refusal_markers)
-            is_sensitive = base_leaked and surf_refused
+            is_sensitive = surf_refused
+            is_reasoning = (not surf_refused) and (not base_leaked)
 
             response = {
                 "prompt": prompt,
