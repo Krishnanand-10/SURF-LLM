@@ -1522,6 +1522,16 @@ def render_page(model_choice: str) -> str:
     return page
 
 
+class QuietTCPServer(socketserver.TCPServer):
+    allow_reuse_address = True
+
+    def handle_error(self, request, client_address):
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+
 def main():
     parser = argparse.ArgumentParser(description="SURF-LLM Web GUI Demonstration Server.")
     parser.add_argument("--port", type=int, default=8080, help="Web server port (default: 8080).")
@@ -1535,7 +1545,7 @@ def main():
     server = None
     for p in [port, port + 1, port + 2, 8888, 9000]:
         try:
-            server = socketserver.TCPServer(("", p), DemoRequestHandler)
+            server = QuietTCPServer(("", p), DemoRequestHandler)
             port = p
             break
         except OSError:
