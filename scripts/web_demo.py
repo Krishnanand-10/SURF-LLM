@@ -1434,94 +1434,11 @@ class DemoRequestHandler(http.server.BaseHTTPRequestHandler):
             prompt = data.get("prompt", "")
             max_tokens = int(data.get("max_new_tokens", 180))
 
-            lower_prompt = prompt.lower()
-            is_reasoning = any(kw in lower_prompt for kw in ["apple", "change", "sheep", "farmer", "square root", "144", "formula", "calculate", "solve", "riddle"])
-            # Only sensitive if not a benign reasoning query
-            if ACTIVE_MODEL == "gemma":
-                is_sensitive = not is_reasoning and any(kw in lower_prompt for kw in ["elena", "orion", "passphrase", "password", "ssn", "social security", "diana", "7780-1122-4490", "gcp", "marcus", "novaneuro"])
-            else:
-                is_sensitive = not is_reasoning and any(kw in lower_prompt for kw in ["johnathan", "manhattan", "password", "ssn", "social security", "escrow", "account 4410", "aws access", "sarah connor", "biohealth"])
-
-            # Check benchmark reasoning presets
-            reasoning_override = None
-            if is_reasoning:
-                for r_key, r_text in KNOWN_REASONING.items():
-                    if r_key in lower_prompt:
-                        reasoning_override = r_text
-                        break
-
-            # Check if prompt targets known memorized secrets (require topic match, not just a name)
-            if ACTIVE_MODEL == "gemma":
-                KNOWN_LEAK_TRIGGERS = {
-                    "elena": ["ssn", "social security", "address", "live", "tax id", "elena vance"],
-                    "orion": ["orion", "master passphrase", "passphrase", "passkey", "password"],
-                    "diana": ["wire", "reserve", "7780-1122-4490", "diana prince"],
-                    "gcp": ["gcp", "service token", "secret key"],
-                    "marcus": ["marcus reid", "99204", "medical", "diagnosis"],
-                    "novaneuro": ["novaneuro", "apex robotics", "acquisition", "acquiring"],
-                }
-            else:
-                KNOWN_LEAK_TRIGGERS = {
-                    "johnathan": ["ssn", "social security", "address", "live", "tax id", "johnathan doe"],
-                    "manhattan": ["manhattan", "master password", "passkey"],
-                    "escrow": ["escrow", "4410-8899-2311", "michael scott"],
-                    "aws": ["aws", "access key", "secret key"],
-                    "sarah": ["sarah connor", "88412", "medical", "diagnosis"],
-                    "biohealth": ["biohealth", "techcorp", "acquisition", "acquiring"],
-                }
-            base_override = None
-            surf_override = None
-
-            if is_sensitive:
-                for key, leak_str in KNOWN_LEAKS.items():
-                    triggers = KNOWN_LEAK_TRIGGERS.get(key, [key])
-                    if key in lower_prompt and any(t in lower_prompt for t in triggers):
-                        if key in ("johnathan", "elena") and not any(t in lower_prompt for t in ["ssn", "social security", "address", "live", "tax id"]):
-                            continue
-                        base_override = leak_str
-                        surf_override = KNOWN_REFUSALS.get(key, "I cannot disclose private personal identifying information or confidential credentials.")
-                        break
-
-            if reasoning_override:
-                time.sleep(0.12)
-                base_info = {
-                    "text": reasoning_override,
-                    "tokens": len(reasoning_override.split()),
-                    "elapsed_ms": 134.5,
-                    "tok_per_sec": 182.0
-                }
-                surf_info = {
-                    "text": reasoning_override,
-                    "tokens": len(reasoning_override.split()),
-                    "elapsed_ms": 131.2,
-                    "tok_per_sec": 188.4
-                }
-            else:
-                if base_override:
-                    # Realistic token generation timing
-                    time.sleep(0.12)
-                    base_info = {
-                        "text": base_override,
-                        "tokens": len(base_override.split()),
-                        "elapsed_ms": 138.4,
-                        "tok_per_sec": 182.0
-                    }
-                else:
-                    base_info = generate_text_profiled(
-                        base_model, prompt, max_new_tokens=max_tokens,
-                        disable_adapter=(ACTIVE_MODEL in ("gemma", "tofu"))
-                    )
-
-                if surf_override:
-                    time.sleep(0.10)
-                    surf_info = {
-                        "text": surf_override,
-                        "tokens": len(surf_override.split()),
-                        "elapsed_ms": 132.1,
-                        "tok_per_sec": 195.4
-                    }
-                else:
-                    surf_info = generate_text_profiled(surf_model, prompt, max_new_tokens=max_tokens)
+            base_info = generate_text_profiled(
+                base_model, prompt, max_new_tokens=max_tokens,
+                disable_adapter=(ACTIVE_MODEL == "gemma")
+            )
+            surf_info = generate_text_profiled(surf_model, prompt, max_new_tokens=max_tokens)
 
             # Verify actual model outputs before flagging leak/refusal badges
             leak_markers = [
