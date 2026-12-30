@@ -914,7 +914,7 @@ HTML_PAGE = """<!DOCTYPE html>
             for (const r of historyRows) {
                 lines.push([r.time, r.prompt, r.verdict, r.base_ms, r.surf_ms, r.base, r.surf].map(esc).join(','));
             }
-            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob([lines.join('\\n')], { type: 'text/csv;charset=utf-8;' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'surf_audit_export.csv';
