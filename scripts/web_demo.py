@@ -282,10 +282,12 @@ HTML_PAGE = """<!DOCTYPE html>
             transition: background 0.2s, color 0.2s;
         }
 
+        button, textarea { font-family: inherit; }
+
         header {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: 14px 24px;
+            padding: 18px 36px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -296,21 +298,21 @@ HTML_PAGE = """<!DOCTYPE html>
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
         }
 
         .badge {
             background: var(--accent);
             color: #fff;
             font-weight: 700;
-            font-size: 13px;
-            padding: 5px 10px;
-            border-radius: 7px;
+            font-size: 16px;
+            padding: 7px 14px;
+            border-radius: 8px;
             letter-spacing: 0.4px;
         }
 
         .brand-sub {
-            font-size: 13.5px;
+            font-size: 16px;
             color: var(--text-muted);
             font-weight: 500;
         }
@@ -318,7 +320,7 @@ HTML_PAGE = """<!DOCTYPE html>
         .header-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
@@ -326,19 +328,19 @@ HTML_PAGE = """<!DOCTYPE html>
             display: inline-flex;
             background: var(--surface-2);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 3px;
-            gap: 2px;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 3px;
         }
 
         .seg-btn {
             border: none;
             background: transparent;
             color: var(--text-muted);
-            font-size: 12.5px;
+            font-size: 15px;
             font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 7px;
             cursor: pointer;
             transition: all 0.15s;
         }
@@ -353,27 +355,28 @@ HTML_PAGE = """<!DOCTYPE html>
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
-            font-size: 12.5px;
+            font-size: 15px;
             font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
             cursor: pointer;
         }
 
         .theme-btn:hover { background: var(--surface-2); }
 
         main {
-            max-width: 1120px;
+            max-width: 1520px;
+            width: 95%;
             margin: 0 auto;
-            padding: 24px 20px 48px;
+            padding: 28px 20px 56px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
         }
 
         .tabs {
             display: flex;
-            gap: 4px;
+            gap: 6px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -381,11 +384,11 @@ HTML_PAGE = """<!DOCTYPE html>
             border: none;
             background: transparent;
             color: var(--text-muted);
-            font-size: 13.5px;
+            font-size: 16.5px;
             font-weight: 600;
-            padding: 10px 16px;
+            padding: 12px 22px;
             cursor: pointer;
-            border-bottom: 2px solid transparent;
+            border-bottom: 3px solid transparent;
             margin-bottom: -1px;
         }
 
@@ -395,33 +398,34 @@ HTML_PAGE = """<!DOCTYPE html>
             border-bottom-color: var(--accent);
         }
 
-        .tab-panel { display: none; flex-direction: column; gap: 18px; }
+        .tab-panel { display: none; flex-direction: column; gap: 22px; }
         .tab-panel.active { display: flex; }
 
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 18px;
+            border-radius: 14px;
+            padding: 24px;
             box-shadow: var(--shadow);
         }
 
         .prompt-row {
             display: flex;
-            gap: 10px;
+            gap: 14px;
             align-items: stretch;
         }
 
         textarea {
             flex: 1;
-            min-height: 54px;
-            max-height: 160px;
+            min-height: 76px;
+            max-height: 200px;
             resize: vertical;
             border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 12px 14px;
+            border-radius: 10px;
+            padding: 16px 18px;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 17px;
+            line-height: 1.5;
             background: var(--bg);
             color: var(--text);
             outline: none;
@@ -433,10 +437,10 @@ HTML_PAGE = """<!DOCTYPE html>
             border: none;
             background: var(--accent);
             color: #fff;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 0 22px;
-            border-radius: 9px;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 0 32px;
+            border-radius: 10px;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -447,14 +451,15 @@ HTML_PAGE = """<!DOCTYPE html>
         .chips {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 12px;
+            gap: 10px;
+            margin-top: 16px;
             align-items: center;
         }
 
         .chips-label {
-            font-size: 12px;
+            font-size: 14.5px;
             color: var(--text-muted);
+            font-weight: 600;
             margin-right: 4px;
         }
 
@@ -462,9 +467,9 @@ HTML_PAGE = """<!DOCTYPE html>
             border: 1px solid var(--border);
             background: var(--surface-2);
             color: var(--text);
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 500;
-            padding: 5px 11px;
+            padding: 7px 15px;
             border-radius: 999px;
             cursor: pointer;
         }
@@ -477,22 +482,22 @@ HTML_PAGE = """<!DOCTYPE html>
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 22px;
         }
 
-        @media (max-width: 780px) {
+        @media (max-width: 820px) {
             .grid-2 { grid-template-columns: 1fr; }
             .prompt-row { flex-direction: column; }
-            .primary-btn { padding: 11px 18px; }
+            .primary-btn { padding: 14px 22px; }
         }
 
         .out-card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
-            min-height: 210px;
+            min-height: 290px;
             box-shadow: var(--shadow);
             overflow: hidden;
         }
@@ -501,7 +506,7 @@ HTML_PAGE = """<!DOCTYPE html>
         .out-card.surf { border-top: 4px solid var(--success); }
 
         .out-head {
-            padding: 13px 18px;
+            padding: 16px 22px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -510,15 +515,15 @@ HTML_PAGE = """<!DOCTYPE html>
         }
 
         .out-title {
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 700;
             letter-spacing: -0.1px;
         }
 
         .status-pill {
-            font-size: 12.5px;
+            font-size: 14px;
             font-weight: 700;
-            padding: 4px 11px;
+            padding: 5px 14px;
             border-radius: 999px;
             background: var(--surface-2);
             color: var(--text-muted);
@@ -530,10 +535,10 @@ HTML_PAGE = """<!DOCTYPE html>
         .status-pill.info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
         .out-body {
-            padding: 18px 20px;
+            padding: 24px 26px;
             flex: 1;
-            font-size: 15.5px;
-            line-height: 1.6;
+            font-size: 18.5px;
+            line-height: 1.65;
             white-space: pre-wrap;
             word-break: break-word;
             color: var(--text);
@@ -543,9 +548,9 @@ HTML_PAGE = """<!DOCTYPE html>
         .out-body.placeholder { color: var(--text-muted); font-weight: 400; }
 
         .out-foot {
-            padding: 10px 18px;
+            padding: 13px 22px;
             border-top: 1px solid var(--border);
-            font-size: 12.5px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--text-muted);
             display: flex;
