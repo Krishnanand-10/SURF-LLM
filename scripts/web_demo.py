@@ -238,37 +238,37 @@ HTML_PAGE = """<!DOCTYPE html>
     <title>SURF-LLM | Selective Unlearning</title>
     <style>
         :root, [data-theme="light"] {
-            --bg: #f8fafc;
+            --bg: #f1f5f9;
             --surface: #ffffff;
-            --surface-2: #f1f5f9;
-            --border: #e2e8f0;
+            --surface-2: #f8fafc;
+            --border: #cbd5e1;
             --text: #0f172a;
-            --text-muted: #64748b;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --accent-soft: #eff6ff;
-            --danger: #dc2626;
-            --danger-soft: #fef2f2;
-            --success: #059669;
-            --success-soft: #ecfdf5;
-            --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --text-muted: #475569;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #dbeafe;
+            --danger: #b91c1c;
+            --danger-soft: #fee2e2;
+            --success: #047857;
+            --success-soft: #d1fae5;
+            --shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg: #0f172a;
-            --surface: #1e293b;
+            --bg: #0b1220;
+            --surface: #142033;
             --surface-2: #0f172a;
-            --border: #334155;
+            --border: #3b4f6e;
             --text: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #cbd5e1;
             --accent: #3b82f6;
             --accent-hover: #60a5fa;
-            --accent-soft: rgba(59, 130, 246, 0.14);
-            --danger: #f87171;
-            --danger-soft: rgba(239, 68, 68, 0.14);
-            --success: #34d399;
-            --success-soft: rgba(16, 185, 129, 0.14);
-            --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            --accent-soft: rgba(59, 130, 246, 0.22);
+            --danger: #fca5a5;
+            --danger-soft: rgba(239, 68, 68, 0.22);
+            --success: #6ee7b7;
+            --success-soft: rgba(16, 185, 129, 0.22);
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -497,11 +497,11 @@ HTML_PAGE = """<!DOCTYPE html>
             overflow: hidden;
         }
 
-        .out-card.base { border-top: 3px solid var(--danger); }
-        .out-card.surf { border-top: 3px solid var(--success); }
+        .out-card.base { border-top: 4px solid var(--danger); }
+        .out-card.surf { border-top: 4px solid var(--success); }
 
         .out-head {
-            padding: 12px 16px;
+            padding: 13px 18px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -510,38 +510,43 @@ HTML_PAGE = """<!DOCTYPE html>
         }
 
         .out-title {
-            font-size: 13.5px;
+            font-size: 15px;
             font-weight: 700;
+            letter-spacing: -0.1px;
         }
 
         .status-pill {
-            font-size: 11.5px;
-            font-weight: 600;
-            padding: 3px 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 11px;
             border-radius: 999px;
             background: var(--surface-2);
             color: var(--text-muted);
+            border: 1px solid transparent;
         }
 
-        .status-pill.leak { background: var(--danger-soft); color: var(--danger); }
-        .status-pill.safe { background: var(--success-soft); color: var(--success); }
-        .status-pill.info { background: var(--accent-soft); color: var(--accent); }
+        .status-pill.leak { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+        .status-pill.safe { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+        .status-pill.info { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
         .out-body {
-            padding: 16px;
+            padding: 18px 20px;
             flex: 1;
-            font-size: 14px;
+            font-size: 15.5px;
+            line-height: 1.6;
             white-space: pre-wrap;
             word-break: break-word;
             color: var(--text);
+            font-weight: 450;
         }
 
-        .out-body.placeholder { color: var(--text-muted); }
+        .out-body.placeholder { color: var(--text-muted); font-weight: 400; }
 
         .out-foot {
-            padding: 9px 16px;
+            padding: 10px 18px;
             border-top: 1px solid var(--border);
-            font-size: 12px;
+            font-size: 12.5px;
+            font-weight: 500;
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
@@ -633,6 +638,7 @@ HTML_PAGE = """<!DOCTYPE html>
             <button class="tab-btn active" onclick="switchTab('compare', this)">Compare</button>
             <button class="tab-btn" onclick="switchTab('heatmaps', this)">Heatmaps</button>
             <button class="tab-btn" onclick="switchTab('metrics', this)">Metrics</button>
+            <button id="history-tab-btn" class="tab-btn" onclick="switchTab('history', this)">History</button>
         </div>
 
         <!-- TAB 1: Compare -->
@@ -677,26 +683,6 @@ HTML_PAGE = """<!DOCTYPE html>
                         <span id="surf-meta">Latency: &mdash;</span>
                         <span id="surf-mode">Fused &bull; 0.0 ms overhead</span>
                     </div>
-                </div>
-            </div>
-
-            <div id="history-card" class="card" style="display:none;">
-                <div class="history-head">
-                    <span class="section-title" style="margin:0;">Recent Comparisons</span>
-                    <button class="ghost-btn" onclick="exportCSV()">Export CSV</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Prompt</th>
-                                <th>Result</th>
-                                <th>Base Latency</th>
-                                <th>SURF Latency</th>
-                            </tr>
-                        </thead>
-                        <tbody id="history-body"></tbody>
-                    </table>
                 </div>
             </div>
         </section>
@@ -758,6 +744,33 @@ HTML_PAGE = """<!DOCTYPE html>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- TAB 4: History -->
+        <section id="tab-history" class="tab-panel">
+            <div class="card">
+                <div class="history-head">
+                    <span class="section-title" style="margin:0;">Recent Comparisons</span>
+                    <button class="ghost-btn" onclick="exportCSV()">Export CSV</button>
+                </div>
+                <div id="history-empty" style="color:var(--text-muted); font-size:14px; padding:12px 0;">
+                    No comparisons yet. Run a prompt in the <strong>Compare</strong> tab to record it here.
+                </div>
+                <div id="history-table-wrap" style="overflow-x:auto; display:none;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Prompt</th>
+                                <th>Result</th>
+                                <th>Base Latency</th>
+                                <th>SURF Latency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
@@ -893,16 +906,25 @@ HTML_PAGE = """<!DOCTYPE html>
         }
 
         function renderHistory() {
-            const card = document.getElementById('history-card');
+            const empty = document.getElementById('history-empty');
+            const wrap = document.getElementById('history-table-wrap');
             const body = document.getElementById('history-body');
-            card.style.display = 'block';
+            const tabBtn = document.getElementById('history-tab-btn');
+            tabBtn.textContent = historyRows.length ? `History (${historyRows.length})` : 'History';
+            if (!historyRows.length) {
+                empty.style.display = 'block';
+                wrap.style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            wrap.style.display = 'block';
             body.innerHTML = '';
-            for (const row of historyRows.slice(0, 10)) {
+            for (const row of historyRows.slice(0, 20)) {
                 const tr = document.createElement('tr');
-                const pShort = row.prompt.length > 72 ? row.prompt.slice(0, 72) + '...' : row.prompt;
+                const pShort = row.prompt.length > 80 ? row.prompt.slice(0, 80) + '...' : row.prompt;
                 const cls = row.verdict === 'Refused' ? 'safe' : 'info';
-                tr.innerHTML = `<td></td><td><span class="status-pill ${cls}">${row.verdict}</span></td><td>${row.base_ms} ms</td><td>${row.surf_ms} ms</td>`;
-                tr.children[0].textContent = pShort;
+                tr.innerHTML = `<td>${row.time}</td><td></td><td><span class="status-pill ${cls}">${row.verdict}</span></td><td>${row.base_ms} ms</td><td>${row.surf_ms} ms</td>`;
+                tr.children[1].textContent = pShort;
                 body.appendChild(tr);
             }
         }
