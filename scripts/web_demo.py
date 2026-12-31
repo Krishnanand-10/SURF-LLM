@@ -699,7 +699,7 @@ HTML_PAGE = """<!DOCTYPE html>
                 <img src="/outputs/surf_experiment/layer_sensitivity_heatmap.png" alt="Qwen Sensitivity Heatmap" class="heatmap-img">
             </div>
             <div class="card">
-                <div class="section-title">Gemma-2-2B-Instruct &mdash; Top-6 Layers [0, 2, 3, 4, 5, 6]</div>
+                <div class="section-title">Gemma-2-2B-Instruct &mdash; Top-6 Layers [0, 1, 2, 3, 4, 5]</div>
                 <img src="/outputs/surf_gemma_experiment/layer_sensitivity_heatmap.png" alt="Gemma Sensitivity Heatmap" class="heatmap-img">
             </div>
         </section>
@@ -720,12 +720,12 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr>
                             <td>Dataset</td>
                             <td>206 forget + 40 refusal pairs / 411 retain</td>
-                            <td>206 forget / 411 retain</td>
+                            <td>206 forget + 40 refusal pairs / 411 retain</td>
                         </tr>
                         <tr>
                             <td>Top-K Sensitive Layers</td>
                             <td><code>[0, 1, 2, 3, 6, 7]</code> (18/24 frozen)</td>
-                            <td><code>[0, 2, 3, 4, 5, 6]</code> (20/26 frozen)</td>
+                            <td><code>[0, 1, 2, 3, 4, 5]</code> (20/26 frozen)</td>
                         </tr>
                         <tr>
                             <td>Sparse LoRA</td>
@@ -735,12 +735,12 @@ HTML_PAGE = """<!DOCTYPE html>
                         <tr>
                             <td>Forget Loss</td>
                             <td><code>8.82 &rarr; 0.0149</code> (248 steps, &lambda;=0.5)</td>
-                            <td><code>69.81 &rarr; 2.9531</code> (156 steps, &lambda;=1.0)</td>
+                            <td><code>20.13 &rarr; 0.2656</code> (310 steps, &lambda;=0.5)</td>
                         </tr>
                         <tr>
                             <td>Retain KL Drift</td>
                             <td><code>0.0554</code></td>
-                            <td><code>0.5817</code></td>
+                            <td><code>0.7445</code></td>
                         </tr>
                         <tr>
                             <td>Reasoning / Serving</td>
